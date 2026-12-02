@@ -4,51 +4,59 @@
   const DATA = window.KAP_DATA;
   if (!DATA) return;
 
+  const LANG_STORAGE_KEY = "kiara_guide_lang";
+
+  function loadInitialLang() {
+    try {
+      const saved = localStorage.getItem(LANG_STORAGE_KEY);
+      if (saved === "id" || saved === "en") return saved;
+    } catch (_err) {
+      // Ignore storage failures
+    }
+    return "id";
+  }
+
   const state = {
+    lang: loadInitialLang(),
     originId: "gps",
-    destinationId: DATA.destinations[0].id,
+    destinationId: "gerbang-barat",
     customPin: null,
     mapType: "m",
-    modalCategory: "Semua",
-    modalSearch: "",
-    fountainDay: "weekday",
-    culinaryZone: "all",
-    culinarySearch: ""
+    mapFilter: "all",
+    foodCategory: "all",
+    modalSearch: ""
   };
 
   const els = {
-    introBar: document.getElementById("intro-bar"),
-    parkLiveStatus: document.getElementById("park-live-status"),
-    mapMetaBox: document.getElementById("map-meta-box"),
-    selectedDestBadge: document.getElementById("selected-dest-badge"),
-    selectedDestZone: document.getElementById("selected-dest-zone"),
-    selectedDestName: document.getElementById("selected-dest-name"),
-    selectedDestDesc: document.getElementById("selected-dest-desc"),
+    langButtons: document.querySelectorAll(".lang-btn"),
     mainOriginSelect: document.getElementById("main-origin-select"),
     gmapsPreview: document.getElementById("gmaps-preview"),
-    gmapsDirectionsLink: document.getElementById("gmaps-directions-link"),
     quickPins: document.getElementById("quick-pins"),
+    mapFilterChips: document.getElementById("map-filter-chips"),
+    selectedDestThumbWrap: document.getElementById("selected-dest-thumb-wrap"),
+    selectedDestImg: document.getElementById("selected-dest-img"),
+    selectedThumbFallbackName: document.getElementById("selected-thumb-fallback-name"),
+    selectedThumbMapsLink: document.getElementById("selected-thumb-maps-link"),
+    selectedDestCategory: document.getElementById("selected-dest-category"),
+    selectedDestName: document.getElementById("selected-dest-name"),
+    selectedDestBadge: document.getElementById("selected-dest-badge"),
+    selectedDestNote: document.getElementById("selected-dest-note"),
+    gmapsDirectionsLink: document.getElementById("gmaps-directions-link"),
+    parkLiveStatus: document.getElementById("park-live-status"),
     nextFountainInfo: document.getElementById("next-fountain-info"),
-    fountainList: document.getElementById("fountain-list"),
-    fountainDisclaimer: document.getElementById("fountain-disclaimer"),
-    areaComparisonList: document.getElementById("area-comparison-list"),
-    wahanaList: document.getElementById("wahana-list"),
-    culinarySearch: document.getElementById("culinary-search"),
-    culinaryZoneFilters: document.getElementById("culinary-zone-filters"),
-    culinaryZonesContainer: document.getElementById("culinary-zones-container"),
-    facilitiesList: document.getElementById("facilities-list"),
-    updatesList: document.getElementById("updates-list"),
-    // Scan Modal
+    fountainWeekdayGrid: document.getElementById("fountain-weekday-grid"),
+    fountainWeekendGrid: document.getElementById("fountain-weekend-grid"),
+    placeToGoGrid: document.getElementById("place-to-go-grid"),
+    culinaryCategoryFilters: document.getElementById("culinary-category-filters"),
+    culinaryList: document.getElementById("culinary-list"),
+    culinaryCount: document.getElementById("culinary-count"),
+    // Modals
     scanModal: document.getElementById("scan-modal"),
     openScanModalBtn: document.getElementById("open-scan-modal-btn"),
-    changeDestBtn: document.getElementById("change-dest-btn"),
     closeScanModalBtn: document.getElementById("close-scan-modal-btn"),
-    skipScanModalBtn: document.getElementById("skip-scan-modal-btn"),
     modalOriginSelect: document.getElementById("modal-origin-select"),
     modalDestSearch: document.getElementById("modal-dest-search"),
-    modalCategoryTabs: document.getElementById("modal-category-tabs"),
     modalDestList: document.getElementById("modal-dest-list"),
-    // QR Modal
     qrModal: document.getElementById("qr-modal"),
     openQrModalBtn: document.getElementById("open-qr-modal-btn"),
     closeQrModalBtn: document.getElementById("close-qr-modal-btn"),
@@ -58,20 +66,20 @@
     copyQrUrlBtn: document.getElementById("copy-qr-url-btn")
   };
 
-  function getBadgeClass(accessBadge) {
-    if (accessBadge === "Gratis") return "badge-free";
-    if (accessBadge === "Tiket Taman") return "badge-ticket";
-    if (accessBadge === "Berbayar") return "badge-paid";
-    if (accessBadge === "Tutup") return "badge-danger";
-    return "badge-neutral";
+  function t(key) {
+    const dict = DATA.translations[state.lang] || DATA.translations.id;
+    return dict[key] || DATA.translations.id[key] || key;
   }
 
-  function getToneClass(accessBadge) {
-    if (accessBadge === "Gratis") return "tone-free";
-    if (accessBadge === "Tiket Taman") return "tone-ticket";
-    if (accessBadge === "Berbayar") return "tone-paid";
-    if (accessBadge === "Tutup") return "tone-danger";
-    return "tone-ticket";
+  function pickLang(value) {
+    if (value && typeof value === "object") {
+      return value[state.lang] || value.id || "";
+    }
+    return value || "";
+  }
+
+  function escapeAttr(str) {
+    return String(str || "").replace(/"/g, "&quot;");
   }
 
   function getOriginById(id) {
@@ -82,11 +90,25 @@
     return DATA.destinations.find((d) => d.id === id) || DATA.destinations[0];
   }
 
-  function buildDirectionsUrl(originId, dest) {
+  function getGroupLabel(mapGroup) {
+    if (mapGroup === "gates") return t("groupGates");
+    if (mapGroup === "food") return t("groupFood");
+    if (mapGroup === "facilities") return t("groupFacilities");
+    return t("groupAttractions");
+  }
+
+  function getAccessPresentation(accessType) {
+    if (accessType === "free") return { label: t("badgeFree"), cls: "badge-free" };
+    if (accessType === "ticket") return { label: t("badgeTicket"), cls: "badge-paid" };
+    if (accessType === "closed") return { label: t("badgeClosed"), cls: "badge-closed" };
+    return { label: t("badgePaid"), cls: "badge-warn" };
+  }
+
+  function buildDirectionsUrl(originId, lat, lng) {
     const origin = getOriginById(originId);
     const params = new URLSearchParams({
       api: "1",
-      destination: `${dest.lat},${dest.lng}`,
+      destination: `${lat},${lng}`,
       travelmode: "walking"
     });
     if (origin.lat !== null && origin.lng !== null) {
@@ -95,8 +117,14 @@
     return `https://www.google.com/maps/dir/?${params.toString()}`;
   }
 
-  function buildEmbedUrl(dest, mapType) {
-    return `https://maps.google.com/maps?q=${dest.lat},${dest.lng}&t=${encodeURIComponent(mapType)}&z=19&hl=id&output=embed`;
+  function buildEmbedUrl(lat, lng, mapType) {
+    return `https://maps.google.com/maps?q=${lat},${lng}&t=${encodeURIComponent(mapType)}&z=19&hl=id&output=embed`;
+  }
+
+  function buildMapsPhotoSearchUrl(queryTerm) {
+    const cleanTerm = String(queryTerm || "").trim();
+    const fullQuery = cleanTerm ? `Kiara Artha Park ${cleanTerm} Bandung` : "Kiara Artha Park Bandung";
+    return `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(fullQuery)}`;
   }
 
   function getWibNow() {
@@ -124,28 +152,13 @@
     };
   }
 
-  function renderParkStatus() {
-    const wib = getWibNow();
-    const isOpen = wib.totalMinutes >= 9 * 60 && wib.totalMinutes < 21 * 60;
-    const hh = String(wib.hour).padStart(2, "0");
-    const mm = String(wib.minute).padStart(2, "0");
-    els.parkLiveStatus.textContent = isOpen
-      ? `Taman Sedang Buka (${hh}.${mm} WIB)`
-      : `Taman Tutup (${hh}.${mm} WIB · Buka 09.00 WIB)`;
-    els.parkLiveStatus.classList.toggle("is-closed", !isOpen);
-    if (els.introBar) {
-      els.introBar.classList.toggle("is-closed-bar", !isOpen);
-    }
-  }
-
   function populateOriginSelects() {
-    const optionsHtml = DATA.origins
-      .map((o) => `<option value="${o.id}">${o.name}</option>`)
+    const html = DATA.origins
+      .map((o) => `<option value="${o.id}">${pickLang(o.name)}</option>`)
       .join("");
-    els.mainOriginSelect.innerHTML = optionsHtml;
-    els.modalOriginSelect.innerHTML = optionsHtml;
-    els.qrOriginSelect.innerHTML = optionsHtml;
-
+    els.mainOriginSelect.innerHTML = html;
+    els.modalOriginSelect.innerHTML = html;
+    els.qrOriginSelect.innerHTML = html;
     els.mainOriginSelect.value = state.originId;
     els.modalOriginSelect.value = state.originId;
     els.qrOriginSelect.value = state.originId === "gps" ? "gate-banten" : state.originId;
@@ -155,286 +168,290 @@
     state.originId = originId;
     els.mainOriginSelect.value = originId;
     els.modalOriginSelect.value = originId;
-    renderMapPreview();
+    renderQuickCardOnly();
+    renderPlaceToGo();
+    renderCulinaryDirectory();
     renderModalDestList();
   }
 
+  function getFilteredDestinations() {
+    if (state.mapFilter === "all") return DATA.destinations;
+    return DATA.destinations.filter((d) => d.mapGroup === state.mapFilter);
+  }
+
   function renderQuickPins() {
-    const featuredPins = [
-      { id: "danau-air-mancur", label: "Dancing Fountain" },
-      { id: "taman-asia-afrika", label: "Taman Asia Afrika" },
-      { id: "kampung-korea", label: "Kampung Korea" },
-      { id: "aiueo-space", label: "AIUEO Space" },
-      { id: "mang-engking", label: "Mang Engking" },
-      { id: "monday-co", label: "Monday Co" },
-      { id: "mcdonalds", label: "McDonald's" },
-      { id: "padel-co", label: "Padel Co." },
-      { id: "papa-skuter", label: "Papa Skuter" },
-      { id: "mushalla", label: "Mushalla" },
-      { id: "parkir-utama", label: "Parkir Utama" }
-    ];
-    els.quickPins.innerHTML = featuredPins
-      .map((pin) => {
-        const dest = getDestinationById(pin.id);
-        const activeClass = !state.customPin && dest.id === state.destinationId ? " is-active" : "";
-        return `<button type="button" class="quick-pin-btn${activeClass}" data-pin-id="${dest.id}">${pin.label}</button>`;
+    const list = getFilteredDestinations();
+    els.quickPins.innerHTML = list
+      .map((dest) => {
+        const isActive = !state.customPin && dest.id === state.destinationId;
+        return `<button type="button" class="pin-btn${isActive ? " is-active" : ""}" data-pin-id="${dest.id}">${pickLang(dest.shortLabel)}</button>`;
       })
       .join("");
   }
 
-  function renderMapPreview() {
+  function getActiveDestination() {
     const baseDest = getDestinationById(state.destinationId);
-    const dest = state.customPin ? { ...baseDest, ...state.customPin } : baseDest;
+    return state.customPin ? { ...baseDest, ...state.customPin } : baseDest;
+  }
 
-    if (els.mapMetaBox) {
-      els.mapMetaBox.className = `map-meta ${getToneClass(dest.accessBadge)}`;
+  function renderQuickCardOnly() {
+    const active = getActiveDestination();
+    const access = getAccessPresentation(active.accessType);
+    const destTitle = pickLang(active.name);
+    const imgSrc = active.image || "./assets/real/gerbang-kiara.jpg";
+    const photosUrl = buildMapsPhotoSearchUrl(active.mapsQuery || destTitle);
+
+    if (els.selectedDestThumbWrap && els.selectedDestImg) {
+      els.selectedDestThumbWrap.classList.remove("is-fallback");
+      if (els.selectedDestImg.getAttribute("src") !== imgSrc) {
+        els.selectedDestImg.setAttribute("src", imgSrc);
+      }
+      els.selectedDestImg.setAttribute("alt", destTitle);
     }
-    els.selectedDestBadge.textContent = dest.accessBadge;
-    els.selectedDestBadge.className = `badge ${getBadgeClass(dest.accessBadge)}`;
-    els.selectedDestZone.textContent = `${dest.zoneLabel} · ${dest.lat.toFixed(6)}, ${dest.lng.toFixed(6)}`;
-    els.selectedDestName.textContent = dest.name;
-    els.selectedDestDesc.textContent = dest.description;
 
-    const targetEmbed = buildEmbedUrl(dest, state.mapType);
-    if (els.gmapsPreview.getAttribute("src") !== targetEmbed) {
-      els.gmapsPreview.setAttribute("src", targetEmbed);
+    if (els.selectedThumbFallbackName) {
+      els.selectedThumbFallbackName.textContent = pickLang(active.shortLabel) || destTitle;
+    }
+    if (els.selectedThumbMapsLink) {
+      els.selectedThumbMapsLink.setAttribute("href", photosUrl);
+      els.selectedThumbMapsLink.textContent = `${t("mapsPhotosLabel")} ↗`;
     }
 
-    els.gmapsDirectionsLink.setAttribute("href", buildDirectionsUrl(state.originId, dest));
-    renderQuickPins();
+    els.selectedDestCategory.textContent = getGroupLabel(active.mapGroup);
+    els.selectedDestName.textContent = destTitle;
+    els.selectedDestBadge.textContent = access.label;
+    els.selectedDestBadge.className = `pill ${access.cls}`;
+    els.selectedDestNote.textContent = pickLang(active.microNote);
+    els.gmapsDirectionsLink.setAttribute("href", buildDirectionsUrl(state.originId, active.lat, active.lng));
+  }
+
+  function renderMapIframe() {
+    const active = getActiveDestination();
+    const embedUrl = buildEmbedUrl(active.lat, active.lng, state.mapType);
+    if (els.gmapsPreview.getAttribute("src") !== embedUrl) {
+      els.gmapsPreview.setAttribute("src", embedUrl);
+    }
   }
 
   function selectDestination(destId, shouldScrollToMap, customPin) {
     state.destinationId = destId;
     state.customPin = customPin || null;
-    renderMapPreview();
+    renderQuickCardOnly();
+    renderMapIframe();
+    renderQuickPins();
     renderModalDestList();
     if (shouldScrollToMap) {
       document.getElementById("peta").scrollIntoView({ behavior: "smooth" });
     }
   }
 
-  function renderFountainSchedule() {
+  function renderFountainModule() {
     const wib = getWibNow();
-    const list = DATA.fountainSchedule[state.fountainDay] || [];
-    let nextTime = null;
+    const isOpen = wib.totalMinutes >= 9 * 60 && wib.totalMinutes < 21 * 60;
+    const hh = String(wib.hour).padStart(2, "0");
+    const mm = String(wib.minute).padStart(2, "0");
+    const statusWord = isOpen ? t("statusOpen") : t("statusClosed");
 
-    for (let i = 0; i < list.length; i++) {
-      const [h, m] = list[i].time.split(":").map(Number);
+    els.parkLiveStatus.textContent = `${statusWord} · ${hh}.${mm} WIB`;
+    els.parkLiveStatus.classList.toggle("is-closed", !isOpen);
+
+    const todayList = wib.isWeekend ? DATA.fountainSchedule.weekend : DATA.fountainSchedule.weekday;
+    let nextToday = null;
+    for (let i = 0; i < todayList.length; i++) {
+      const [h, m] = todayList[i].time.split(":").map(Number);
       if (h * 60 + m > wib.totalMinutes) {
-        nextTime = list[i];
+        nextToday = todayList[i];
         break;
       }
     }
 
-    const isViewingTodaySchedule =
-      (state.fountainDay === "weekend" && wib.isWeekend) ||
-      (state.fountainDay === "weekday" && !wib.isWeekend);
+    els.nextFountainInfo.textContent = nextToday
+      ? `${t("fountainNextPrefix")} ${nextToday.label} WIB`
+      : t("fountainDoneToday");
 
-    if (isViewingTodaySchedule) {
-      els.nextFountainInfo.textContent = nextTime
-        ? `Sesi berikutnya hari ini: ${nextTime.label} (${nextTime.note})`
-        : "Seluruh sesi hari ini sudah selesai. Sesi pertama besok pukul 13.00 WIB.";
-    } else {
-      els.nextFountainInfo.textContent =
-        state.fountainDay === "weekend"
-          ? "Menampilkan jadwal Sabtu–Minggu & Libur Nasional."
-          : "Menampilkan jadwal Senin–Jumat (Weekday).";
-    }
-    els.nextFountainInfo.classList.toggle("is-info", !isViewingTodaySchedule);
+    const renderSlots = (list, isTodayGroup) =>
+      list
+        .map((item) => {
+          const isNext = isTodayGroup && nextToday && nextToday.time === item.time;
+          const classes = ["time-chip"];
+          if (item.isNight) classes.push("is-evening");
+          if (isNext) classes.push("is-next");
+          const tagText = isNext
+            ? t("fountainTagNext")
+            : item.isNight
+            ? t("fountainTagNight")
+            : t("fountainTagDay");
 
-    els.fountainList.innerHTML = list
-      .map((item) => {
-        const [h, m] = item.time.split(":").map(Number);
-        const itemMinutes = h * 60 + m;
-        const isNext = isViewingTodaySchedule && nextTime && nextTime.time === item.time;
-        const isPast = isViewingTodaySchedule && itemMinutes < wib.totalMinutes;
-        const classes = ["fountain-item"];
-        if (item.isNight) classes.push("is-night");
-        if (isPast) classes.push("is-past");
-        if (isNext) classes.push("is-next");
-
-        const tagHtml = isNext
-          ? '<span class="fountain-tag fountain-tag-next">Berikutnya</span>'
-          : item.isNight
-          ? '<span class="fountain-tag fountain-tag-night">Lampu Malam</span>'
-          : "";
-
-        return `
-          <li class="${classes.join(" ")}">
-            <div class="fountain-top">
-              <span class="fountain-time">${item.label}</span>
-              ${tagHtml}
+          return `
+            <div class="${classes.join(" ")}">
+              <span class="time-num">${item.label}</span>
+              <span class="time-tag">${tagText}</span>
             </div>
-            <span class="fountain-note">${item.note}</span>
-          </li>
-        `;
-      })
-      .join("");
+          `;
+        })
+        .join("");
 
-    els.fountainDisclaimer.textContent = DATA.fountainSchedule.disclaimer;
+    els.fountainWeekdayGrid.innerHTML = renderSlots(DATA.fountainSchedule.weekday, !wib.isWeekend);
+    els.fountainWeekendGrid.innerHTML = renderSlots(DATA.fountainSchedule.weekend, wib.isWeekend);
   }
 
-  function renderAreasComparison() {
-    const toneMap = {
-      gratis: "tone-free",
-      "tiket-taman": "tone-ticket",
-      "berbayar-khusus": "tone-paid"
-    };
+  function renderPlaceToGo() {
+    if (!els.placeToGoGrid || !Array.isArray(DATA.placeToGo)) return;
 
-    els.areaComparisonList.innerHTML = DATA.areasComparison
-      .map(
-        (group) => `
-        <article class="card area-card ${toneMap[group.id] || ""}">
-          <div class="area-card-banner">
-            <div class="area-card-head">
-              <h3 class="area-card-title">${group.title}</h3>
-              <span class="badge ${group.badgeClass}">${group.badge}</span>
-            </div>
-            <p class="area-card-sub">${group.subtitle}</p>
-          </div>
-          <div class="area-card-body">
-            <ul class="bullet-list">
-              ${group.items.map((text) => `<li>${text}</li>`).join("")}
-            </ul>
-          </div>
-        </article>
-      `
-      )
-      .join("");
-  }
-
-  function renderWahanaList() {
-    els.wahanaList.innerHTML = DATA.wahanaList
+    els.placeToGoGrid.innerHTML = DATA.placeToGo
       .map((item) => {
-        const isClosed = item.badge === "Tutup";
-        const priceClass = isClosed ? "is-closed" : item.badge === "Tiket Taman" ? "is-ticket" : "is-paid";
-        return `
-        <article class="card item-card${isClosed ? " is-inactive" : ""}">
-          <div class="item-card-body">
-            <h3 class="item-card-title">${item.name}</h3>
-            <span class="price-pill ${priceClass}">${item.price} · ${item.duration}</span>
-            <p class="item-card-desc">${item.note}</p>
-          </div>
-          <div class="item-card-action">
-            <span class="badge ${getBadgeClass(item.badge)}">${item.badge}</span>
-            <button type="button" class="btn btn-outline btn-xs" data-focus-dest="${item.destinationId}">Lihat di Peta</button>
-          </div>
-        </article>
-      `;
-      })
-      .join("");
-  }
-
-  function renderCulinaryZones() {
-    const query = state.culinarySearch.trim().toLowerCase();
-    const zones = DATA.culinaryZones.filter((z) => state.culinaryZone === "all" || z.id === state.culinaryZone);
-
-    const blocks = zones
-      .map((zone) => {
-        const matchedTenants = zone.tenants.filter((t) => {
-          if (!query) return true;
-          return (
-            t.name.toLowerCase().includes(query) ||
-            t.type.toLowerCase().includes(query) ||
-            t.detail.toLowerCase().includes(query) ||
-            zone.zoneName.toLowerCase().includes(query)
-          );
-        });
-
-        if (matchedTenants.length === 0) return "";
+        const dest = getDestinationById(item.destinationId);
+        const access = getAccessPresentation(item.accessType);
+        const title = pickLang(item.title);
+        const micro = pickLang(item.microNote);
+        const routeUrl = buildDirectionsUrl(state.originId, dest.lat, dest.lng);
+        const photosUrl = buildMapsPhotoSearchUrl(item.mapsQuery || title);
 
         return `
-          <article class="card zone-card">
-            <div class="zone-header">
-              <div>
-                <h3 class="zone-title">${zone.zoneName}</h3>
-                <p class="zone-location">${zone.locationNote}</p>
-              </div>
-              <div class="topbar-actions">
-                <span class="badge ${getBadgeClass(zone.accessBadge)}">${zone.accessBadge}</span>
-                <button type="button" class="btn btn-outline btn-xs" data-focus-dest="${zone.destinationId}">Peta Zona</button>
+          <article class="spot-card">
+            <div class="spot-media">
+              <button
+                type="button"
+                class="media-focus-btn"
+                data-place-focus="${item.destinationId}"
+                aria-label="${escapeAttr(title)}"
+              >
+                <img
+                  src="${item.image}"
+                  alt="${escapeAttr(title)}"
+                  loading="lazy"
+                  decoding="async"
+                  onerror="this.closest('.spot-media').classList.add('is-fallback')"
+                />
+              </button>
+              <a
+                href="${photosUrl}"
+                target="_blank"
+                rel="noopener noreferrer"
+                class="maps-photo-badge"
+              >${t("mapsPhotosLabel")} &#8599;</a>
+              <div class="media-arch-fallback">
+                <span class="fallback-spot-name">${title}</span>
+                <a
+                  href="${photosUrl}"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  class="fallback-maps-btn"
+                >${t("fallbackBtn")} &#8599;</a>
               </div>
             </div>
-            <div class="tenant-list">
-              ${matchedTenants
-                .map((t) => {
-                  const destId = t.destinationId || zone.destinationId;
-                  const accessTag = t.accessOverride
-                    ? ` <span class="badge ${getBadgeClass(t.accessOverride)}">${t.accessOverride}</span>`
-                    : "";
-                  const hasCustomCoords = typeof t.lat === "number" && typeof t.lng === "number";
-                  const extraAttrs = hasCustomCoords
-                    ? ` data-focus-lat="${t.lat}" data-focus-lng="${t.lng}" data-focus-name="${t.name.replace(/"/g, "&quot;")}" data-focus-desc="${t.detail.replace(/"/g, "&quot;")}"${t.accessOverride ? ` data-focus-access="${t.accessOverride}"` : ""}`
-                    : "";
-                  const isInactive = t.accessOverride === "Tutup";
-                  return `
-                    <div class="tenant-row${isInactive ? " is-inactive" : ""}">
-                      <div class="item-card-body">
-                        <h4 class="tenant-name">${t.name} <span class="tenant-type">· ${t.type}</span>${accessTag}</h4>
-                        <p class="tenant-detail">${t.detail}</p>
-                        <p class="tenant-price">Kisaran: ${t.price}</p>
-                      </div>
-                      <button type="button" class="btn btn-outline btn-xs" data-focus-dest="${destId}"${extraAttrs}>Peta</button>
-                    </div>
-                  `;
-                })
-                .join("")}
+
+            <div class="spot-card-body">
+              <button type="button" class="card-title-btn" data-place-focus="${item.destinationId}">
+                <span class="spot-card-meta">
+                  <span class="pill ${access.cls}">${access.label}</span>
+                </span>
+                <h3 class="spot-card-title">${title}</h3>
+                <p class="spot-card-note">${micro}</p>
+              </button>
+              <a
+                href="${routeUrl}"
+                target="_blank"
+                rel="noopener noreferrer"
+                class="spot-card-cta"
+                data-place-route="${item.destinationId}"
+                aria-label="${escapeAttr(t("routeAria") + " - " + title)}"
+              >
+                <span>${t("placeRouteBtn")}</span>
+                <span aria-hidden="true">&#8599;</span>
+              </a>
             </div>
           </article>
         `;
       })
-      .filter(Boolean);
-
-    els.culinaryZonesContainer.innerHTML =
-      blocks.length > 0
-        ? blocks.join("")
-        : `<div class="card"><p class="section-desc" style="margin:0;">Tidak ada tenant yang cocok dengan kata kunci "${state.culinarySearch}".</p></div>`;
-  }
-
-  function renderFacilities() {
-    els.facilitiesList.innerHTML = DATA.facilities
-      .map(
-        (fac) => `
-        <article class="card item-card">
-          <div class="item-card-body">
-            <h3 class="item-card-title">${fac.name}</h3>
-            <p class="item-card-desc">${fac.detail}</p>
-          </div>
-          <button type="button" class="btn btn-outline btn-xs" data-focus-dest="${fac.destinationId}">Peta</button>
-        </article>
-      `
-      )
       .join("");
   }
 
-  function renderUpdates() {
-    const toneClassMap = {
-      important: "tone-important",
-      event: "tone-event",
-      positive: "tone-positive",
-      archive: "tone-archive"
-    };
-    const badgeClassMap = {
-      important: "badge-danger",
-      event: "badge-ticket",
-      positive: "badge-free",
-      archive: "badge-neutral"
-    };
+  function renderCulinaryDirectory() {
+    const items =
+      state.foodCategory === "all"
+        ? DATA.culinaryDirectory
+        : DATA.culinaryDirectory.filter((item) => item.foodCategory === state.foodCategory);
 
-    els.updatesList.innerHTML = DATA.updates
-      .map((upd) => {
-        const tone = upd.tone || "archive";
+    els.culinaryCount.textContent = `${items.length} ${t("spotsUnit")}`;
+
+    els.culinaryList.innerHTML = items
+      .map((item, idx) => {
+        const routeUrl = buildDirectionsUrl(state.originId, item.lat, item.lng);
+        const photosUrl = buildMapsPhotoSearchUrl(item.mapsQuery || item.name);
+        const menuText = pickLang(item.menuTags);
+        const priceText = pickLang(item.shortPrice);
+        const imgSrc = item.image || "./assets/real/foodcourt-kiara.jpg";
+
         return `
-        <article class="card update-card ${toneClassMap[tone] || ""}">
-          <div class="update-top">
-            <span class="badge ${badgeClassMap[tone] || "badge-neutral"}">${upd.tag}</span>
-            <span class="update-date">${upd.date} · ${upd.source}</span>
-          </div>
-          <h3 class="item-card-title">${upd.title}</h3>
-          <p class="item-card-desc">${upd.summary}</p>
-        </article>
-      `;
+          <article class="spot-card">
+            <div class="spot-media">
+              <button
+                type="button"
+                class="media-focus-btn"
+                data-focus-dest="${item.destinationId}"
+                data-focus-lat="${item.lat}"
+                data-focus-lng="${item.lng}"
+                data-focus-name="${escapeAttr(item.name)}"
+                data-focus-idx="${idx}"
+                aria-label="${escapeAttr(item.name)}"
+              >
+                <img
+                  src="${imgSrc}"
+                  alt="${escapeAttr(item.name)}"
+                  loading="lazy"
+                  decoding="async"
+                  onerror="this.closest('.spot-media').classList.add('is-fallback')"
+                />
+              </button>
+              <a
+                href="${photosUrl}"
+                target="_blank"
+                rel="noopener noreferrer"
+                class="maps-photo-badge"
+              >${t("mapsPhotosLabel")} &#8599;</a>
+              <div class="media-arch-fallback">
+                <span class="fallback-spot-name">${item.name}</span>
+                <a
+                  href="${photosUrl}"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  class="fallback-maps-btn"
+                >${t("fallbackBtn")} &#8599;</a>
+              </div>
+            </div>
+
+            <div class="spot-card-body">
+              <button
+                type="button"
+                class="card-title-btn"
+                data-focus-dest="${item.destinationId}"
+                data-focus-lat="${item.lat}"
+                data-focus-lng="${item.lng}"
+                data-focus-name="${escapeAttr(item.name)}"
+                data-focus-idx="${idx}"
+              >
+                <span class="price-mono">${priceText}</span>
+                <h3 class="spot-card-title">${item.name}</h3>
+                <p class="spot-card-note">${menuText}</p>
+              </button>
+              <a
+                href="${routeUrl}"
+                target="_blank"
+                rel="noopener noreferrer"
+                class="spot-card-cta"
+                data-food-route-dest="${item.destinationId}"
+                data-food-route-lat="${item.lat}"
+                data-food-route-lng="${item.lng}"
+                data-food-route-name="${escapeAttr(item.name)}"
+                aria-label="${escapeAttr(t("routeAria") + " - " + item.name)}"
+              >
+                <span>${t("foodRouteBtn")}</span>
+                <span aria-hidden="true">&#8599;</span>
+              </a>
+            </div>
+          </article>
+        `;
       })
       .join("");
   }
@@ -442,43 +459,83 @@
   function renderModalDestList() {
     const query = state.modalSearch.trim().toLowerCase();
     const filtered = DATA.destinations.filter((dest) => {
-      const catOk = state.modalCategory === "Semua" || dest.category === state.modalCategory;
-      if (!catOk) return false;
       if (!query) return true;
-      return (
-        dest.name.toLowerCase().includes(query) ||
-        dest.zoneLabel.toLowerCase().includes(query) ||
-        dest.description.toLowerCase().includes(query)
-      );
+      const allText = [
+        dest.name.id,
+        dest.name.en,
+        dest.zoneLabel.id,
+        dest.zoneLabel.en,
+        dest.microNote.id,
+        dest.microNote.en
+      ]
+        .join(" ")
+        .toLowerCase();
+      return allText.includes(query);
     });
 
     if (filtered.length === 0) {
-      els.modalDestList.innerHTML = `<p class="section-desc" style="padding:12px 0;">Tujuan tidak ditemukan. Coba kata kunci lain.</p>`;
+      els.modalDestList.innerHTML = `<p class="selected-spot-note">${t("modalEmpty")}</p>`;
       return;
     }
 
     els.modalDestList.innerHTML = filtered
       .map((dest) => {
         const isSelected = dest.id === state.destinationId;
-        const directUrl = buildDirectionsUrl(state.originId, dest);
+        const access = getAccessPresentation(dest.accessType);
+        const routeUrl = buildDirectionsUrl(state.originId, dest.lat, dest.lng);
         return `
           <div class="modal-dest-row${isSelected ? " is-selected" : ""}">
             <button type="button" class="modal-dest-pick" data-pick-dest="${dest.id}">
-              <span class="modal-dest-name">${dest.name}</span>
-              <span class="modal-dest-sub"><span class="badge ${getBadgeClass(dest.accessBadge)}">${dest.accessBadge}</span><span>${dest.zoneLabel}</span></span>
+              <span class="modal-dest-name">${pickLang(dest.name)}</span>
+              <span class="modal-dest-sub">
+                <span class="pill ${access.cls}">${access.label}</span>
+                <span>${pickLang(dest.zoneLabel)}</span>
+              </span>
             </button>
-            <a
-              href="${directUrl}"
-              target="_blank"
-              rel="noopener noreferrer"
-              class="btn btn-primary btn-xs"
-            >
-              Rute ↗
+            <a href="${routeUrl}" target="_blank" rel="noopener noreferrer" class="modal-route-link">
+              <span>${t("placeRouteBtn")}</span>
+              <span aria-hidden="true">&#8599;</span>
             </a>
           </div>
         `;
       })
       .join("");
+  }
+
+  function applyStaticTranslations() {
+    document.querySelectorAll("[data-i18n]").forEach((el) => {
+      const key = el.getAttribute("data-i18n");
+      el.textContent = t(key);
+    });
+    document.querySelectorAll("[data-i18n-placeholder]").forEach((el) => {
+      const key = el.getAttribute("data-i18n-placeholder");
+      el.setAttribute("placeholder", t(key));
+    });
+  }
+
+  function applyLanguage(lang) {
+    state.lang = lang === "en" ? "en" : "id";
+    try {
+      localStorage.setItem(LANG_STORAGE_KEY, state.lang);
+    } catch (_err) {
+      // Ignore storage failures
+    }
+
+    document.documentElement.lang = state.lang;
+    els.langButtons.forEach((btn) => {
+      const active = btn.getAttribute("data-lang") === state.lang;
+      btn.classList.toggle("is-active", active);
+      btn.setAttribute("aria-pressed", active ? "true" : "false");
+    });
+
+    applyStaticTranslations();
+    populateOriginSelects();
+    renderQuickCardOnly();
+    renderQuickPins();
+    renderFountainModule();
+    renderPlaceToGo();
+    renderCulinaryDirectory();
+    renderModalDestList();
   }
 
   function openScanModal() {
@@ -494,6 +551,7 @@
     const url = new URL(window.location.href);
     url.search = "";
     url.hash = "";
+    url.searchParams.set("scan", "1");
     if (originId && originId !== "gps") {
       url.searchParams.set("from", originId);
     }
@@ -516,7 +574,7 @@
         // Fallback below
       }
     }
-    els.qrCanvasBox.innerHTML = `<p class="meta-muted" style="text-align:center;margin:0;">QR siap saat online.<br/>Gunakan tombol Salin Tautan di bawah.</p>`;
+    els.qrCanvasBox.innerHTML = `<p class="selected-spot-note">${t("qrFallback")}</p>`;
   }
 
   function openQrModal() {
@@ -528,7 +586,28 @@
     els.qrModal.hidden = true;
   }
 
+  function focusCulinaryItem(target, shouldScroll) {
+    const destId = target.getAttribute("data-focus-dest") || target.getAttribute("data-food-route-dest");
+    const lat = parseFloat(target.getAttribute("data-focus-lat") || target.getAttribute("data-food-route-lat"));
+    const lng = parseFloat(target.getAttribute("data-focus-lng") || target.getAttribute("data-food-route-lng"));
+    const name = target.getAttribute("data-focus-name") || target.getAttribute("data-food-route-name");
+    const item = DATA.culinaryDirectory.find((c) => c.name === name);
+    const microNote = item ? item.menuTags : "";
+    const image = item ? item.image : undefined;
+    const mapsQuery = item ? item.mapsQuery : name;
+    selectDestination(destId, shouldScroll, { lat, lng, name, microNote, image, mapsQuery });
+  }
+
   function bindEvents() {
+    els.langButtons.forEach((btn) => {
+      btn.addEventListener("click", () => {
+        const nextLang = btn.getAttribute("data-lang");
+        if (nextLang !== state.lang) {
+          applyLanguage(nextLang);
+        }
+      });
+    });
+
     els.mainOriginSelect.addEventListener("change", (e) => syncOrigin(e.target.value));
     els.modalOriginSelect.addEventListener("change", (e) => syncOrigin(e.target.value));
 
@@ -537,8 +616,18 @@
         state.mapType = btn.getAttribute("data-map-type");
         document.querySelectorAll("[data-map-type]").forEach((b) => b.classList.remove("is-active"));
         btn.classList.add("is-active");
-        renderMapPreview();
+        renderMapIframe();
       });
+    });
+
+    els.mapFilterChips.addEventListener("click", (e) => {
+      const btn = e.target.closest("[data-map-filter]");
+      if (!btn) return;
+      state.mapFilter = btn.getAttribute("data-map-filter");
+      els.mapFilterChips.querySelectorAll("[data-map-filter]").forEach((b) => {
+        b.classList.toggle("is-active", b === btn);
+      });
+      renderQuickPins();
     });
 
     els.quickPins.addEventListener("click", (e) => {
@@ -547,76 +636,51 @@
       selectDestination(btn.getAttribute("data-pin-id"), false);
     });
 
-    document.querySelectorAll("[data-fountain-day]").forEach((btn) => {
-      btn.addEventListener("click", () => {
-        state.fountainDay = btn.getAttribute("data-fountain-day");
-        document.querySelectorAll("[data-fountain-day]").forEach((b) => {
-          const active = b === btn;
-          b.classList.toggle("is-active", active);
-          b.setAttribute("aria-selected", active ? "true" : "false");
-        });
-        renderFountainSchedule();
+    if (els.placeToGoGrid) {
+      els.placeToGoGrid.addEventListener("click", (e) => {
+        const routeLink = e.target.closest("[data-place-route]");
+        if (routeLink) {
+          selectDestination(routeLink.getAttribute("data-place-route"), false);
+          return;
+        }
+        const focusBtn = e.target.closest("[data-place-focus]");
+        if (focusBtn) {
+          selectDestination(focusBtn.getAttribute("data-place-focus"), true);
+        }
       });
-    });
+    }
 
-    els.culinarySearch.addEventListener("input", (e) => {
-      state.culinarySearch = e.target.value;
-      renderCulinaryZones();
-    });
-
-    els.culinaryZoneFilters.addEventListener("click", (e) => {
-      const btn = e.target.closest("[data-zone]");
+    els.culinaryCategoryFilters.addEventListener("click", (e) => {
+      const btn = e.target.closest("[data-food-cat]");
       if (!btn) return;
-      state.culinaryZone = btn.getAttribute("data-zone");
-      els.culinaryZoneFilters.querySelectorAll("[data-zone]").forEach((b) => {
+      state.foodCategory = btn.getAttribute("data-food-cat");
+      els.culinaryCategoryFilters.querySelectorAll("[data-food-cat]").forEach((b) => {
         b.classList.toggle("is-active", b === btn);
       });
-      renderCulinaryZones();
+      renderCulinaryDirectory();
     });
 
-    document.body.addEventListener("click", (e) => {
+    els.culinaryList.addEventListener("click", (e) => {
+      const routeLink = e.target.closest("[data-food-route-dest]");
+      if (routeLink) {
+        focusCulinaryItem(routeLink, false);
+        return;
+      }
       const focusBtn = e.target.closest("[data-focus-dest]");
       if (focusBtn) {
-        const destId = focusBtn.getAttribute("data-focus-dest");
-        const latAttr = focusBtn.getAttribute("data-focus-lat");
-        const lngAttr = focusBtn.getAttribute("data-focus-lng");
-        let customPin = null;
-        if (latAttr && lngAttr) {
-          customPin = {
-            lat: parseFloat(latAttr),
-            lng: parseFloat(lngAttr),
-            name: focusBtn.getAttribute("data-focus-name") || undefined,
-            description: focusBtn.getAttribute("data-focus-desc") || undefined
-          };
-          const accessAttr = focusBtn.getAttribute("data-focus-access");
-          if (accessAttr) customPin.accessBadge = accessAttr;
-        }
-        selectDestination(destId, true, customPin);
+        focusCulinaryItem(focusBtn, true);
       }
     });
 
-    // Scan Modal Controls
+    // Modals
     els.openScanModalBtn.addEventListener("click", openScanModal);
-    els.changeDestBtn.addEventListener("click", openScanModal);
     els.closeScanModalBtn.addEventListener("click", closeScanModal);
-    els.skipScanModalBtn.addEventListener("click", closeScanModal);
-
     els.scanModal.addEventListener("click", (e) => {
       if (e.target === els.scanModal) closeScanModal();
     });
 
     els.modalDestSearch.addEventListener("input", (e) => {
       state.modalSearch = e.target.value;
-      renderModalDestList();
-    });
-
-    els.modalCategoryTabs.addEventListener("click", (e) => {
-      const btn = e.target.closest("[data-cat]");
-      if (!btn) return;
-      state.modalCategory = btn.getAttribute("data-cat");
-      els.modalCategoryTabs.querySelectorAll("[data-cat]").forEach((b) => {
-        b.classList.toggle("is-active", b === btn);
-      });
       renderModalDestList();
     });
 
@@ -627,7 +691,6 @@
       closeScanModal();
     });
 
-    // QR Modal Controls
     els.openQrModalBtn.addEventListener("click", openQrModal);
     els.closeQrModalBtn.addEventListener("click", closeQrModal);
     els.qrModal.addEventListener("click", (e) => {
@@ -638,12 +701,12 @@
       const shareUrl = buildShareUrl(els.qrOriginSelect.value);
       try {
         await navigator.clipboard.writeText(shareUrl);
-        els.copyQrUrlBtn.textContent = "Tautan Tersalin ✓";
+        els.copyQrUrlBtn.textContent = t("qrCopiedBtn");
         setTimeout(() => {
-          els.copyQrUrlBtn.textContent = "Salin Tautan Web Pocket";
-        }, 1800);
+          els.copyQrUrlBtn.textContent = t("qrCopyBtn");
+        }, 1600);
       } catch (_err) {
-        els.copyQrUrlBtn.textContent = "Salin manual URL di atas";
+        els.copyQrUrlBtn.textContent = t("qrCopyBtn");
       }
     });
 
@@ -659,6 +722,7 @@
     const params = new URLSearchParams(window.location.search);
     const fromParam = params.get("from");
     const destParam = params.get("dest");
+    const scanParam = params.get("scan");
 
     if (fromParam && DATA.origins.some((o) => o.id === fromParam)) {
       state.originId = fromParam;
@@ -667,63 +731,18 @@
       state.destinationId = destParam;
     }
 
-    const wib = getWibNow();
-    state.fountainDay = wib.isWeekend ? "weekend" : "weekday";
-    document.querySelectorAll("[data-fountain-day]").forEach((b) => {
-      const active = b.getAttribute("data-fountain-day") === state.fountainDay;
-      b.classList.toggle("is-active", active);
-      b.setAttribute("aria-selected", active ? "true" : "false");
-    });
-  }
-
-  function initScrollSpy() {
-    const navLinks = Array.from(document.querySelectorAll(".quick-nav .nav-pill"));
-    if (!navLinks.length || typeof IntersectionObserver !== "function") return;
-
-    const setActive = (id) => {
-      navLinks.forEach((link) => {
-        const href = link.getAttribute("href");
-        link.classList.toggle("is-active", href === `#${id}`);
-      });
-    };
-
-    setActive("peta");
-
-    const sections = navLinks
-      .map((link) => document.querySelector(link.getAttribute("href")))
-      .filter(Boolean);
-
-    const observer = new IntersectionObserver(
-      (entries) => {
-        const visible = entries
-          .filter((entry) => entry.isIntersecting)
-          .sort((a, b) => b.intersectionRatio - a.intersectionRatio);
-        if (visible.length > 0) {
-          setActive(visible[0].target.id);
-        }
-      },
-      { rootMargin: "-120px 0px -55% 0px", threshold: [0.1, 0.4] }
-    );
-
-    sections.forEach((sec) => observer.observe(sec));
+    return Boolean(scanParam === "1" || fromParam);
   }
 
   function init() {
-    initFromUrl();
-    populateOriginSelects();
-    renderParkStatus();
-    renderMapPreview();
-    renderFountainSchedule();
-    renderAreasComparison();
-    renderWahanaList();
-    renderCulinaryZones();
-    renderFacilities();
-    renderUpdates();
+    const openedFromQr = initFromUrl();
+    applyLanguage(state.lang);
+    renderMapIframe();
     bindEvents();
-    initScrollSpy();
 
-    // Setiap kali halaman di-scan / dibuka, munculkan modal pilihan "Mau ke mana?"
-    openScanModal();
+    if (openedFromQr) {
+      openScanModal();
+    }
   }
 
   document.addEventListener("DOMContentLoaded", init);
