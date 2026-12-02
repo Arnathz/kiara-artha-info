@@ -1,589 +1,770 @@
 window.KAP_DATA = {
+  translations: {
+    id: {
+      heroSubtitle: "Panduan Pengunjung Kiara Artha Park",
+      statFrontPark: "Taman Depan: Gratis",
+      statMainPark: "Taman Utama: Tiket",
+      statBikeZone: "Waspada Jalur Sepeda",
+      filterAll: "Semua",
+      filterGates: "Gerbang & Parkir",
+      filterFood: "Kuliner",
+      filterFacilities: "Toilet & Mushola",
+      filterAttractions: "Wahana",
+      groupGates: "Gerbang & Parkir",
+      groupFood: "Kuliner",
+      groupFacilities: "Toilet & Mushola",
+      groupAttractions: "Wahana & Taman",
+      originLabel: "Dari",
+      modeMap: "Peta",
+      modeSat: "Satelit",
+      btnSearch: "Cari",
+      ctaOpenMaps: "Buka Rute Google Maps",
+      badgeFree: "Gratis",
+      badgePaid: "Berbayar",
+      badgeTicket: "Tiket",
+      badgeClosed: "Tutup",
+      fountainTitle: "Jadwal Dancing Fountain",
+      fountainWeekday: "Weekday",
+      fountainWeekend: "Weekend",
+      fountainFooterTag: "Lokasi: Taman Utama (Wajib Tiket)",
+      fountainTicketMini: "HTM Rp10rb / Rp15rb",
+      fountainNextPrefix: "Sesi berikutnya:",
+      fountainDoneToday: "Selesai hari ini · Besok 13.00",
+      fountainTagNext: "Berikutnya",
+      fountainTagNight: "Malam",
+      fountainTagDay: "Siang",
+      placeToGoHeading: "Place to Go",
+      safetyAlert: "Waspada jalur sepeda di Taman Utama",
+      mapsPhotosLabel: "Foto di Maps",
+      placeRouteBtn: "Rute Maps",
+      culinaryHeading: "Food Court & Kuliner",
+      culinaryAll: "Semua",
+      culinaryMeals: "Makanan Berat",
+      culinaryDrinks: "Kopi & Minuman",
+      culinarySnacks: "Camilan",
+      foodRouteBtn: "Rute ke Food Court",
+      fallbackBtn: "Lihat Foto di Maps",
+      routeAria: "Buka rute Google Maps",
+      officialTitle: "Kanal Informasi Resmi",
+      officialSub: "Cek info acara & tiket resmi",
+      modalEyebrow: "Navigasi Cepat",
+      modalTitle: "Pilih Titik Tujuan",
+      modalOriginLabel: "Titik Awal",
+      modalSearchPlaceholder: "Cari gerbang, kuliner, mushola, padel...",
+      modalEmpty: "Tujuan tidak ditemukan.",
+      qrEyebrow: "QR Scan Guide",
+      qrTitle: "QR Kiara Guide",
+      qrOriginLabel: "Titik Awal Scan",
+      qrCopyBtn: "Salin Tautan",
+      qrCopiedBtn: "Tautan Tersalin",
+      qrFallback: "Gunakan tombol Salin Tautan.",
+      statusOpen: "Buka",
+      statusClosed: "Tutup",
+      spotsUnit: "Lokasi"
+    },
+    en: {
+      heroSubtitle: "Kiara Artha Park Visitor Guide",
+      statFrontPark: "Front Park: Free",
+      statMainPark: "Main Park: Ticket",
+      statBikeZone: "Watch for Bikes",
+      filterAll: "All",
+      filterGates: "Gates & Parking",
+      filterFood: "Food",
+      filterFacilities: "Restroom & Prayer",
+      filterAttractions: "Attractions",
+      groupGates: "Gates & Parking",
+      groupFood: "Food & Dining",
+      groupFacilities: "Restroom & Prayer",
+      groupAttractions: "Attractions",
+      originLabel: "From",
+      modeMap: "Map",
+      modeSat: "Satellite",
+      btnSearch: "Search",
+      ctaOpenMaps: "Open Google Maps Route",
+      badgeFree: "Free",
+      badgePaid: "Paid",
+      badgeTicket: "Ticket",
+      badgeClosed: "Closed",
+      fountainTitle: "Dancing Fountain Schedule",
+      fountainWeekday: "Weekday",
+      fountainWeekend: "Weekend",
+      fountainFooterTag: "Location: Main Park (Ticket Required)",
+      fountainTicketMini: "Entry IDR 10k / 15k",
+      fountainNextPrefix: "Next show:",
+      fountainDoneToday: "Done today · Tomorrow 13.00",
+      fountainTagNext: "Next",
+      fountainTagNight: "Night",
+      fountainTagDay: "Day",
+      placeToGoHeading: "Place to Go",
+      safetyAlert: "Watch for bikes in Main Park",
+      mapsPhotosLabel: "Maps Photos",
+      placeRouteBtn: "Maps Route",
+      culinaryHeading: "Food Court & Dining",
+      culinaryAll: "All",
+      culinaryMeals: "Meals",
+      culinaryDrinks: "Drinks",
+      culinarySnacks: "Snacks",
+      foodRouteBtn: "Route to Food Court",
+      fallbackBtn: "View Maps Photos",
+      routeAria: "Open Google Maps route",
+      officialTitle: "Official Channels",
+      officialSub: "Check official events & ticket updates",
+      modalEyebrow: "Quick Navigation",
+      modalTitle: "Select Destination",
+      modalOriginLabel: "Starting Point",
+      modalSearchPlaceholder: "Search gate, food, prayer room, padel...",
+      modalEmpty: "No matching spot found.",
+      qrEyebrow: "QR Scan Guide",
+      qrTitle: "Kiara Guide QR",
+      qrOriginLabel: "QR Gate Origin",
+      qrCopyBtn: "Copy Link",
+      qrCopiedBtn: "Link Copied",
+      qrFallback: "Use Copy Link button below.",
+      statusOpen: "Open",
+      statusClosed: "Closed",
+      spotsUnit: "Spots"
+    }
+  },
+
   parkInfo: {
     name: "Kiara Artha Park",
-    tagline: "Panduan saku pengunjung kawasan taman terpadu, kuliner, dan wahana di Bandung.",
-    address: "Jl. Banten, Kebonwaru, Kec. Batununggal, Kota Bandung, Jawa Barat 40272",
-    areaSize: "± 2,9 Hektare",
+    address: "Jl. Banten, Kebonwaru, Batununggal, Kota Bandung 40272",
     openHourStart: "09:00",
     openHourEnd: "21:00",
-    openHourLabel: "09.00 – 21.00 WIB (Setiap Hari)",
-    openHourNote: "Beberapa kafe, McDonald's, Monday Co, dan lapangan Padel Co. buka lebih pagi hingga 24 jam / dini hari.",
-    tickets: {
-      weekday: "Rp10.000",
-      weekend: "Rp15.000",
-      childFree: "Gratis (< 6 tahun)",
-      parkingMotor: "Rp2.000 – Rp3.000",
-      parkingCar: "Rp5.000",
-      paymentNote: "Area parkir dan sebagian besar tenant menerapkan pembayaran non-tunai (QRIS / E-Money)."
-    },
     contact: {
-      whatsapp: "0822-1583-8889",
-      whatsappUrl: "https://wa.me/6282215838889",
       instagramHandle: "@kiaraarthapark",
       instagramUrl: "https://www.instagram.com/kiaraarthapark/",
-      linktreeLabel: "linktr.ee/kiaraarthapark",
-      linktreeUrl: "https://linktr.ee/kiaraarthapark"
+      tiktokUrl: "https://www.tiktok.com/@kiaraarthapark"
     }
   },
 
   origins: [
     {
       id: "gps",
-      name: "Lokasi Saya Saat Ini (GPS Otomatis)",
-      shortName: "Lokasi Saya (GPS)",
+      name: { id: "Lokasi Saya (GPS)", en: "My Location (GPS)" },
       lat: null,
-      lng: null,
-      note: "Google Maps akan mendeteksi titik awal Anda secara otomatis."
+      lng: null
     },
     {
       id: "gate-banten",
-      name: "Gerbang Barat Jl. Banten",
-      shortName: "Gerbang Jl. Banten",
+      name: { id: "Gerbang Barat Jl. Banten", en: "West Gate Jl. Banten" },
       lat: -6.916192,
-      lng: 107.640703,
-      note: "Akses utama sisi barat dari Jl. Banten dekat Kiara Artha Parking Lot & Invalogi."
+      lng: 107.640703
     },
     {
       id: "gate-ibrahim-adjie",
-      name: "Gerbang Timur Jl. Ibrahim Adjie (Kiaracondong)",
-      shortName: "Gerbang Ibrahim Adjie",
+      name: { id: "Gerbang Timur Jl. Ibrahim Adjie", en: "East Gate Jl. Ibrahim Adjie" },
       lat: -6.915949,
-      lng: 107.643722,
-      note: "Akses sisi timur dari jalur Kiaracondong dekat Ruko Timur dan McDonald's."
+      lng: 107.643722
     },
     {
       id: "gate-jakarta",
-      name: "Akses Utara Jl. Terusan Jakarta",
-      shortName: "Akses Jl. Terusan Jakarta",
+      name: { id: "Akses Utara Jl. Terusan Jakarta", en: "North Gate Jl. Terusan Jakarta" },
       lat: -6.914129,
-      lng: 107.641258,
-      note: "Akses sisi utara dari Jl. Terusan Jakarta dekat Bagi Kopi dan Padel Co."
+      lng: 107.641258
     }
   ],
 
   destinations: [
     {
-      id: "danau-air-mancur",
-      name: "Dancing Fountain (Danau Utama)",
-      category: "Taman & Ikon",
-      zoneLabel: "Tengah Taman · Area Danau",
-      accessBadge: "Tiket Taman",
-      lat: -6.916087,
-      lng: 107.642266,
-      description: "Pusat atraksi air mancur menari dengan iringan musik dan sorotan lampu warna-warni di danau buatan."
-    },
-    {
-      id: "taman-asia-afrika",
-      name: "Taman Asia Afrika - Kiara Artha Park",
-      category: "Taman & Ikon",
-      zoneLabel: "Tengah-Selatan Danau · Area Dalam",
-      accessBadge: "Tiket Taman",
-      lat: -6.916617,
-      lng: 107.642161,
-      description: "Plaza ikonik di tepi selatan danau dengan deretan bendera negara peserta KAA dan patung tokoh pelopor."
-    },
-    {
-      id: "kampung-korea",
-      name: "Kawasan Kampung Korea (Jl. Banten No. 7)",
-      category: "Kuliner",
-      zoneLabel: "Koridor Barat Jl. Banten · Area Parkir",
-      accessBadge: "Tutup",
-      lat: -6.915679,
-      lng: 107.640619,
-      description: "Titik eks Kampung Korea Bandung di koridor Jl. Banten No. 7 sisi barat area parkir (di Google Maps tercatat tutup permanen; bersebelahan dengan Nats Time)."
-    },
-    {
-      id: "aiueo-space",
-      name: "AIUEO Space Food Court (Tazawa Ramen & Lukulokal)",
-      category: "Kuliner",
-      zoneLabel: "Lingkar Barat Taman · Jl. Banten No. 12 C10",
-      accessBadge: "Gratis",
-      lat: -6.915875,
-      lng: 107.641759,
-      description: "Food court modern terbuka di lingkar barat taman dengan tenant populer seperti Tazawa Ramen, Lukulokal, Pizza Head, Raja Se'i, Xi Ji, dan Joomba."
-    },
-    {
-      id: "mang-engking",
-      name: "Gubug Makan Mang Engking Kiara Artha",
-      category: "Kuliner",
-      zoneLabel: "Sisi Barat Laut · Utara Parkir",
-      accessBadge: "Gratis",
-      lat: -6.915165,
-      lng: 107.641000,
-      description: "Restoran keluarga masakan Sunda dengan saung lesehan di atas kolam air di sisi barat laut kawasan."
-    },
-    {
-      id: "bagi-kopi",
-      name: "Bagi Kopi Kiara Artha",
-      category: "Kuliner",
-      zoneLabel: "Pojok Barat Laut · Jl. Banten No. 7",
-      accessBadge: "Gratis",
-      lat: -6.914901,
-      lng: 107.640584,
-      description: "Kedai kopi berarea outdoor luas di pojok barat laut Jl. Banten dengan kopi, non-kopi, rice bowl, dan dimsum."
-    },
-    {
-      id: "invalogi-coffee",
-      name: "Tedja Coffee Kiara Artha x Invalogi",
-      category: "Kuliner",
-      zoneLabel: "Sisi Barat · Jl. Banten No. 10A",
-      accessBadge: "Gratis",
-      lat: -6.916376,
-      lng: 107.640466,
-      description: "Kedai kopi berkonsep Japan Retro Futurism di Jl. Banten No. 10A tepat di selatan gerbang barat."
-    },
-    {
-      id: "nats-time",
-      name: "Nats Time Coffee & Resto",
-      category: "Kuliner",
-      zoneLabel: "Koridor Barat · Jl. Banten No. 7",
-      accessBadge: "Gratis",
-      lat: -6.915679,
-      lng: 107.640638,
-      description: "Kedai kopi & tempat santai di koridor Jl. Banten No. 7, bersebelahan dengan titik eks Kampung Korea."
-    },
-    {
-      id: "solaria",
-      name: "Solaria - Kiara Artha Park",
-      category: "Kuliner",
-      zoneLabel: "Lingkar Barat Dalam · Sebelah Papa Skuter",
-      accessBadge: "Gratis",
-      lat: -6.916284,
-      lng: 107.641602,
-      description: "Restoran keluarga dengan menu Nusantara hingga Western di lantai dasar sisi barat lingkar taman."
-    },
-    {
-      id: "ludo-sport-kitchen",
-      name: "Ludo Sports Kitchen and Coffee",
-      category: "Kuliner",
-      zoneLabel: "Lingkar Barat Daya · Blok F&B 4 Kav C21",
-      accessBadge: "Gratis",
-      lat: -6.916825,
-      lng: 107.641843,
-      description: "Resto dan kafe bertema olahraga di sisi barat daya Jl. Kiara Artha untuk kuliner, live music, dan nobar."
-    },
-    {
-      id: "monday-co",
-      name: "Monday Co Kiara Artha Park",
-      category: "Kuliner",
-      zoneLabel: "Lingkar Selatan · Menghadap Danau",
-      accessBadge: "Gratis",
-      lat: -6.916813,
-      lng: 107.642148,
-      description: "Kafe ramah lingkungan berinterior daur ulang plastik di sisi selatan taman (buka 24 jam)."
-    },
-    {
-      id: "mcdonalds",
-      name: "McDonald's - Kiara Artha Park",
-      category: "Kuliner",
-      zoneLabel: "Lingkar Tenggara · Dekat Gerbang Timur",
-      accessBadge: "Gratis",
-      lat: -6.916812,
-      lng: 107.642704,
-      description: "Restoran cepat saji di sisi tenggara dalam kawasan dekat akses Jl. Ibrahim Adjie (buka 24 jam)."
-    },
-    {
-      id: "indomaret",
-      name: "Indomaret Kiara Artha Park (Point Coffee)",
-      category: "Kuliner",
-      zoneLabel: "Lingkar Selatan Kawasan",
-      accessBadge: "Gratis",
-      lat: -6.917011,
-      lng: 107.642271,
-      description: "Minimarket untuk kebutuhan harian, minuman dingin, dan gerai kopi praktis di sisi selatan lingkaran."
-    },
-    {
-      id: "ruko-timur",
-      name: "Ruko Kuliner Timur (Steak Ranjang & Nomora Cafe)",
-      category: "Kuliner",
-      zoneLabel: "Blok B Sisi Timur · Dekat Gerbang Timur",
-      accessBadge: "Gratis",
-      lat: -6.916150,
-      lng: 107.643420,
-      description: "Deretan ruko kuliner di Blok B sisi timur lingkaran yang menaungi Steak Ranjang dan Nomora Cafe."
-    },
-    {
-      id: "papa-skuter",
-      name: "Papa Skuter & Sewa Sepeda Gowes",
-      category: "Wahana & Olahraga",
-      zoneLabel: "Lingkar Barat · Sebelah Solaria",
-      accessBadge: "Berbayar",
-      lat: -6.916359,
-      lng: 107.641710,
-      description: "Gerai penyewaan skuter listrik, otoped, dan informasi keliling taman di plaza masuk sisi barat."
-    },
-    {
-      id: "ebike-inline-skate",
-      name: "Fely E-Bike & Quad Inline Skate Le93nd",
-      category: "Wahana & Olahraga",
-      zoneLabel: "Paviliun Barat Laut · Selatan Layana Hall",
-      accessBadge: "Berbayar",
-      lat: -6.915780,
-      lng: 107.641720,
-      description: "Area penyewaan sepeda listrik Fely E-Bike serta arena sepatu roda Quad Inline Skate di sisi barat laut taman."
-    },
-    {
-      id: "spinmaster",
-      name: "SPINMASTER Billiard Kiara Artha Park",
-      category: "Wahana & Olahraga",
-      zoneLabel: "Lingkar Barat · Dekat Papa Skuter",
-      accessBadge: "Berbayar",
-      lat: -6.916469,
-      lng: 107.641687,
-      description: "Klub dan arena biliar modern di sisi barat lingkaran Jl. Kiara Artha."
-    },
-    {
-      id: "padel-co",
-      name: "Padel Co. Semi Outdoor",
-      category: "Wahana & Olahraga",
-      zoneLabel: "Sisi Utara Kawasan · Luar Lingkaran",
-      accessBadge: "Berbayar",
-      lat: -6.914956,
-      lng: 107.642218,
-      description: "4 lapangan padel panoramic glass court semi-outdoor berstandar internasional di sisi utara taman (06.00–01.00 WIB)."
-    },
-    {
-      id: "lollipops-playland",
-      name: "Area Lollipop's Playland (Sisi Timur Danau)",
-      category: "Wahana & Olahraga",
-      zoneLabel: "Sisi Timur Danau",
-      accessBadge: "Tutup",
-      lat: -6.916499,
-      lng: 107.642860,
-      description: "Lokasi bekas indoor playground Lollipop's Playland di sisi timur danau (di Google Maps tercatat tutup permanen)."
-    },
-    {
-      id: "jogging-track",
-      name: "Jogging Track Kiara Artha Park",
-      category: "Wahana & Olahraga",
-      zoneLabel: "Sisi Barat Daya Mushalla · Taman Dalam",
-      accessBadge: "Tiket Taman",
-      lat: -6.915266,
-      lng: 107.641742,
-      description: "Lintasan lari dan jalur jalan kaki asri mengitari ruang terbuka hijau serta danau buatan."
-    },
-    {
-      id: "layana-hall",
-      name: "Layana Hall Kiara Artha Park",
-      category: "Fasilitas & Gerbang",
-      zoneLabel: "Sisi Barat Laut Lingkaran",
-      accessBadge: "Gratis",
-      lat: -6.915417,
-      lng: 107.642089,
-      description: "Gedung serbaguna dan ruang acara pernikahan di sisi barat laut lingkar Jl. Kiara Artha."
-    },
-    {
-      id: "mushalla",
-      name: "Mushalla Kiara Artha Park",
-      category: "Fasilitas & Gerbang",
-      zoneLabel: "Sisi Utara Dalam Taman",
-      accessBadge: "Gratis",
-      lat: -6.915166,
-      lng: 107.642160,
-      description: "Tempat ibadah musala/masjid dengan ruang wudu bersih di bagian utara dalam kawasan taman."
-    },
-    {
-      id: "parkir-utama",
-      name: "Kiara Artha Parking Lot (Parkir Utama)",
-      category: "Fasilitas & Gerbang",
-      zoneLabel: "Sisi Barat · Dekat Gerbang Jl. Banten",
-      accessBadge: "Gratis",
-      lat: -6.915469,
-      lng: 107.641122,
-      description: "Lahan parkir utama motor & mobil dekat gerbang barat dengan sistem pembayaran cashless (QRIS/E-Money)."
-    },
-    {
       id: "gerbang-barat",
-      name: "Gerbang Barat Taman Kiara Artha (Jl. Banten)",
-      category: "Fasilitas & Gerbang",
-      zoneLabel: "Akses Pintu Barat · Jl. Banten",
-      accessBadge: "Gratis",
+      name: { id: "Gerbang Utama (Jl. Banten)", en: "Main Gate (Jl. Banten)" },
+      shortLabel: { id: "Gerbang Utama", en: "Main Gate" },
+      mapGroup: "gates",
+      zoneLabel: { id: "Pintu Barat · Jl. Banten", en: "West Gate · Jl. Banten" },
+      accessType: "free",
       lat: -6.916192,
       lng: 107.640703,
-      description: "Pintu gerbang masuk utama kendaraan dan pejalan kaki dari koridor Jl. Banten."
+      image: "./assets/real/gerbang-kiara.jpg",
+      mapsQuery: "Gerbang Utama Jl Banten",
+      microNote: { id: "Pintu utama Jl. Banten", en: "Main Jl. Banten entrance" }
     },
     {
       id: "gerbang-timur",
-      name: "Gerbang Timur Kiara Artha Park (Jl. Ibrahim Adjie)",
-      category: "Fasilitas & Gerbang",
-      zoneLabel: "Akses Pintu Timur · Kiaracondong",
-      accessBadge: "Gratis",
+      name: { id: "Gerbang Timur (Jl. Ibrahim Adjie)", en: "East Gate (Jl. Ibrahim Adjie)" },
+      shortLabel: { id: "Gerbang Timur", en: "East Gate" },
+      mapGroup: "gates",
+      zoneLabel: { id: "Pintu Timur · Kiaracondong", en: "East Gate · Kiaracondong" },
+      accessType: "free",
       lat: -6.915949,
       lng: 107.643722,
-      description: "Pintu gerbang akses sisi timur dari Jl. Ibrahim Adjie (Kiaracondong), dekat halte bus dan ruko timur."
+      image: "./assets/real/taman-sore.jpg",
+      mapsQuery: "Gerbang Timur Ibrahim Adjie",
+      microNote: { id: "Akses timur dekat ruko kafe", en: "East gate near cafe strip" }
+    },
+    {
+      id: "parkir-utama",
+      name: { id: "Parkir Utama & Toilet Luar", en: "Main Parking & Outer Toilet" },
+      shortLabel: { id: "Parkir Utama", en: "Main Parking" },
+      mapGroup: "gates",
+      zoneLabel: { id: "Sisi Barat · Gerbang Banten", en: "West Side · Banten Gate" },
+      accessType: "paid",
+      lat: -6.915469,
+      lng: 107.641122,
+      image: "./assets/real/parkir-luar.jpg",
+      mapsQuery: "Parkir Utama",
+      microNote: { id: "Parkir QRIS & toilet luar", en: "QRIS parking & outer toilet" }
+    },
+    {
+      id: "danau-air-mancur",
+      name: { id: "Dancing Fountain (Danau Utama)", en: "Dancing Fountain (Main Lake)" },
+      shortLabel: { id: "Dancing Fountain", en: "Dancing Fountain" },
+      mapGroup: "attractions",
+      zoneLabel: { id: "Tengah Taman · Area Danau", en: "Center · Lake Area" },
+      accessType: "ticket",
+      lat: -6.916087,
+      lng: 107.642266,
+      image: "./assets/real/dancing-fountain.jpg",
+      mapsQuery: "Dancing Fountain",
+      microNote: { id: "Air mancur menari Taman Utama", en: "Musical fountain in Main Park" }
+    },
+    {
+      id: "taman-asia-afrika",
+      name: { id: "Taman Asia Afrika", en: "Asia Africa Park" },
+      shortLabel: { id: "Taman Asia Afrika", en: "Asia Africa Park" },
+      mapGroup: "attractions",
+      zoneLabel: { id: "Selatan Danau · Area Dalam", en: "South Lake · Inside Park" },
+      accessType: "ticket",
+      lat: -6.916617,
+      lng: 107.642161,
+      image: "./assets/real/taman-asia-afrika.jpg",
+      mapsQuery: "Taman Asia Afrika",
+      microNote: { id: "Plaza bendera & patung KAA", en: "Historic KAA flags & statues" }
+    },
+    {
+      id: "mushalla",
+      name: { id: "Mushalla & Toilet Dalam", en: "Prayer Room & Inner Toilet" },
+      shortLabel: { id: "Mushalla & Toilet", en: "Prayer & Toilet" },
+      mapGroup: "facilities",
+      zoneLabel: { id: "Sisi Utara Dalam Taman", en: "North Inside Park" },
+      accessType: "free",
+      lat: -6.915166,
+      lng: 107.642160,
+      image: "./assets/real/toilet-dalam.jpg",
+      mapsQuery: "Mushalla",
+      microNote: { id: "Mushola & toilet sisi utara", en: "North inner prayer & toilet" }
+    },
+    {
+      id: "toilet-dalam",
+      name: { id: "Toilet Dalam", en: "Toilet" },
+      shortLabel: { id: "Toilet Dalam", en: "Toilet" },
+      mapGroup: "facilities",
+      zoneLabel: { id: "Sisi Barat Laut Lingkaran", en: "Northwest Loop" },
+      accessType: "free",
+      lat: -6.915417,
+      lng: 107.642089,
+      image: "./assets/real/toilet-dalam.jpg",
+      mapsQuery: "Toilet Dalam",
+      microNote: { id: "Toilet Gratis di dalam taman", en: "Free toilet inside the park" }
+    },
+    {
+      id: "layana-hall",
+      name: { id: "Layana Hall & Toilet Acara", en: "Layana Hall & Event Toilet" },
+      shortLabel: { id: "Layana Hall", en: "Layana Hall" },
+      mapGroup: "facilities",
+      zoneLabel: { id: "Sisi Barat Laut Lingkaran", en: "Northwest Loop" },
+      accessType: "free",
+      lat: -6.915417,
+      lng: 107.642089,
+      image: "./assets/real/layana.jpg",
+      mapsQuery: "Layana Hall",
+      microNote: { id: "Gedung serbaguna barat laut", en: "Northwest multipurpose event hall" }
+    },
+    {
+      id: "aiueo-space",
+      name: { id: "AIUEO Space Food Court", en: "AIUEO Space Food Court" },
+      shortLabel: { id: "AIUEO Space", en: "AIUEO Space" },
+      mapGroup: "food",
+      zoneLabel: { id: "Lingkar Barat · Jl. Banten 12", en: "West Loop · Jl. Banten 12" },
+      accessType: "free",
+      lat: -6.915875,
+      lng: 107.641759,
+      image: "./assets/real/foodcourt-kiara.jpg",
+      mapsQuery: "AIUEO Space",
+      microNote: { id: "Food court terbuka lingkar barat", en: "Open-air west loop food court" }
+    },
+    {
+      id: "mang-engking",
+      name: { id: "Gubug Makan Mang Engking", en: "Gubug Makan Mang Engking" },
+      shortLabel: { id: "Mang Engking", en: "Mang Engking" },
+      mapGroup: "food",
+      zoneLabel: { id: "Barat Laut · Utara Parkir", en: "Northwest · North Parking" },
+      accessType: "free",
+      lat: -6.915165,
+      lng: 107.641000,
+      image: "./assets/real/gubug-mang-engking.jpg",
+      mapsQuery: "Gubug Makan Mang Engking",
+      microNote: { id: "Resto saung Sunda atas kolam", en: "Sundanese floating huts dining" }
+    },
+    {
+      id: "bagi-kopi",
+      name: { id: "Bagi Kopi Kiara Artha", en: "Bagi Kopi Kiara Artha" },
+      shortLabel: { id: "Bagi Kopi", en: "Bagi Kopi" },
+      mapGroup: "food",
+      zoneLabel: { id: "Pojok Barat Laut · Jl. Banten", en: "Northwest Corner · Jl. Banten" },
+      accessType: "free",
+      lat: -6.914901,
+      lng: 107.640584,
+      image: "./assets/real/bagi-kopi.jpg",
+      mapsQuery: "Bagi Kopi",
+      microNote: { id: "Kafe outdoor kopi & camilan", en: "Outdoor coffee & light bites" }
+    },
+    {
+      id: "invalogi-coffee",
+      name: { id: "Tedja Coffee x Invalogi", en: "Tedja Coffee x Invalogi" },
+      shortLabel: { id: "Invalogi Coffee", en: "Invalogi Coffee" },
+      mapGroup: "food",
+      zoneLabel: { id: "Jl. Banten No. 10A", en: "Jl. Banten No. 10A" },
+      accessType: "free",
+      lat: -6.916376,
+      lng: 107.640466,
+      image: "./assets/real/invalogi.jpg",
+      mapsQuery: "Tedja Coffee Invalogi",
+      microNote: { id: "Kafe retro dekat gerbang barat", en: "Retro cafe near West Gate" }
+    },
+    {
+      id: "nats-time",
+      name: { id: "Nats Time Coffee & Resto", en: "Nats Time Coffee & Resto" },
+      shortLabel: { id: "Nats Time", en: "Nats Time" },
+      mapGroup: "food",
+      zoneLabel: { id: "Koridor Barat · Jl. Banten 7", en: "West Strip · Jl. Banten 7" },
+      accessType: "free",
+      lat: -6.915679,
+      lng: 107.640638,
+      image: "./assets/real/nats.jpg",
+      mapsQuery: "Nats Time Coffee",
+      microNote: { id: "Kedai kopi Jl. Banten 7", en: "Coffee spot on Jl. Banten 7" }
+    },
+    {
+      id: "solaria",
+      name: { id: "Solaria - Kiara Artha Park", en: "Solaria - Kiara Artha Park" },
+      shortLabel: { id: "Solaria", en: "Solaria" },
+      mapGroup: "food",
+      zoneLabel: { id: "Lingkar Barat Dalam", en: "Inner West Loop" },
+      accessType: "free",
+      lat: -6.916284,
+      lng: 107.641602,
+      image: "./assets/real/solaria.jpeg",
+      mapsQuery: "Solaria",
+      microNote: { id: "Resto keluarga sebelah skuter", en: "Family dining near scooters" }
+    },
+    {
+      id: "ludo-sport-kitchen",
+      name: { id: "Ludo Sports Kitchen & Coffee", en: "Ludo Sports Kitchen & Coffee" },
+      shortLabel: { id: "Ludo Kitchen", en: "Ludo Kitchen" },
+      mapGroup: "food",
+      zoneLabel: { id: "Lingkar Barat Daya", en: "Southwest Loop" },
+      accessType: "free",
+      lat: -6.916825,
+      lng: 107.641843,
+      image: "./assets/real/ludo.jpg",
+      mapsQuery: "Ludo Sports Kitchen",
+      microNote: { id: "Resto olahraga & live music", en: "Sports dining & live music" }
+    },
+    {
+      id: "monday-co",
+      name: { id: "Monday Co Kiara Artha Park", en: "Monday Co Kiara Artha Park" },
+      shortLabel: { id: "Monday Co", en: "Monday Co" },
+      mapGroup: "food",
+      zoneLabel: { id: "Lingkar Selatan · Menghadap Danau", en: "South Loop · Lake View" },
+      accessType: "free",
+      lat: -6.916813,
+      lng: 107.642148,
+      image: "./assets/real/monday-co.webp",
+      mapsQuery: "Monday Co",
+      microNote: { id: "Kafe 24 jam tepi danau", en: "24-hour lakeside WFC cafe" }
+    },
+    {
+      id: "mcdonalds",
+      name: { id: "McDonald's - Kiara Artha Park", en: "McDonald's - Kiara Artha Park" },
+      shortLabel: { id: "McDonald's", en: "McDonald's" },
+      mapGroup: "food",
+      zoneLabel: { id: "Lingkar Tenggara · Gerbang Timur", en: "Southeast Loop · East Gate" },
+      accessType: "free",
+      lat: -6.916812,
+      lng: 107.642704,
+      image: "./assets/real/mcd.webp",
+      mapsQuery: "McDonald's",
+      microNote: { id: "Resto cepat saji 24 jam", en: "24-hour fast food dining" }
+    },
+    {
+      id: "indomaret",
+      name: { id: "Indomaret & Point Coffee", en: "Indomaret & Point Coffee" },
+      shortLabel: { id: "Indomaret", en: "Indomaret" },
+      mapGroup: "food",
+      zoneLabel: { id: "Lingkar Selatan Kawasan", en: "South Loop" },
+      accessType: "free",
+      lat: -6.917011,
+      lng: 107.642271,
+      image: "./assets/real/indomaret.jpg",
+      mapsQuery: "Indomaret Point Coffee",
+      microNote: { id: "Minimarket & kopi praktis", en: "Convenience store & quick coffee" }
+    },
+    {
+      id: "ruko-timur",
+      name: { id: "Ruko Timur (Steak Ranjang & Nomora)", en: "East Strip (Steak Ranjang & Nomora)" },
+      shortLabel: { id: "Ruko Timur", en: "East Strip" },
+      mapGroup: "food",
+      zoneLabel: { id: "Blok B Sisi Timur", en: "Block B East Side" },
+      accessType: "free",
+      lat: -6.916150,
+      lng: 107.643420,
+      image: "./assets/real/ruko-timur.jpg",
+      mapsQuery: "Steak Ranjang Nomora",
+      microNote: { id: "Deretan kuliner Blok B timur", en: "East Block B dining strip" }
+    },
+    {
+      id: "kampung-korea",
+      name: { id: "Kampoeng Korea (Jl. Banten 7)", en: "Kampoeng Korea (Jl. Banten 7)" },
+      shortLabel: { id: "Kampoeng Korea", en: "Kampoeng Korea" },
+      mapGroup: "attractions",
+      zoneLabel: { id: "Koridor Barat · Jl. Banten 7", en: "West Strip · Jl. Banten 7" },
+      accessType: "closed",
+      lat: -6.915679,
+      lng: 107.640619,
+      image: "./assets/real/kampoeng-korea.jpg",
+      mapsQuery: "Kampoeng Korea",
+      microNote: { id: "Tutup permanen di Google Maps", en: "Permanently closed on Maps" }
+    },
+    {
+      id: "papa-skuter",
+      name: { id: "Papa Skuter, Sepeda & Bus Trem", en: "Papa Scooter, Bikes & Tram" },
+      shortLabel: { id: "Skuter & Trem", en: "Scooter & Tram" },
+      mapGroup: "attractions",
+      zoneLabel: { id: "Lingkar Barat · Sebelah Solaria", en: "West Loop · Next to Solaria" },
+      accessType: "paid",
+      lat: -6.916359,
+      lng: 107.641710,
+      image: "./assets/real/papa-skuter.jpg",
+      mapsQuery: "Papa Skuter Trem",
+      microNote: { id: "Sewa skuter & naik trem", en: "Scooter rental & tram ride" }
+    },
+    {
+      id: "ebike-inline-skate",
+      name: { id: "Fely E-Bike & Inline Skate", en: "Fely E-Bike & Inline Skate" },
+      shortLabel: { id: "E-Bike & Skate", en: "E-Bike & Skate" },
+      mapGroup: "attractions",
+      zoneLabel: { id: "Paviliun Barat Laut", en: "Northwest Pavilion" },
+      accessType: "paid",
+      lat: -6.915780,
+      lng: 107.641720,
+      image: "./assets/real/fely-ebike.jpg",
+      mapsQuery: "Fely E-Bike",
+      microNote: { id: "Sepeda listrik & sepatu roda", en: "E-bikes & inline skate rink" }
+    },
+    {
+      id: "spinmaster",
+      name: { id: "SPINMASTER Billiard", en: "SPINMASTER Billiard" },
+      shortLabel: { id: "SPINMASTER", en: "SPINMASTER" },
+      mapGroup: "attractions",
+      zoneLabel: { id: "Lingkar Barat · Dekat Solaria", en: "West Loop · Near Solaria" },
+      accessType: "paid",
+      lat: -6.916469,
+      lng: 107.641687,
+      image: "./assets/real/spin.jpg",
+      mapsQuery: "SPINMASTER Billiard",
+      microNote: { id: "Arena biliar lingkar barat", en: "Indoor billiard west loop" }
+    },
+    {
+      id: "padel-co",
+      name: { id: "Padel Co. Semi Outdoor", en: "Padel Co. Semi Outdoor" },
+      shortLabel: { id: "Padel Co.", en: "Padel Co." },
+      mapGroup: "attractions",
+      zoneLabel: { id: "Sisi Utara Kawasan", en: "North Side Area" },
+      accessType: "paid",
+      lat: -6.914956,
+      lng: 107.642218,
+      image: "./assets/real/padelco.jpeg",
+      mapsQuery: "Padel Co",
+      microNote: { id: "4 lapangan padel sisi utara", en: "4 north side padel courts" }
+    },
+    {
+      id: "jogging-track",
+      name: { id: "Jogging Track Kiara Artha", en: "Kiara Artha Jogging Track" },
+      shortLabel: { id: "Jogging Track", en: "Jogging Track" },
+      mapGroup: "attractions",
+      zoneLabel: { id: "Taman Dalam · Sekitar Danau", en: "Inner Park · Lake Loop" },
+      accessType: "ticket",
+      lat: -6.915266,
+      lng: 107.641742,
+      image: "./assets/real/taman-sore.jpg",
+      mapsQuery: "Jogging Track",
+      microNote: { id: "Jalur lari keliling danau taman", en: "Scenic lake running track" }
+    },
+    {
+      id: "lollipops-playland",
+      name: { id: "Eks Lollipop's Playland", en: "Former Lollipop's Playland" },
+      shortLabel: { id: "Eks Lollipop's", en: "Old Lollipop's" },
+      mapGroup: "attractions",
+      zoneLabel: { id: "Sisi Timur Danau", en: "East Side of Lake" },
+      accessType: "closed",
+      lat: -6.916499,
+      lng: 107.642860,
+      image: "./assets/real/lollypop.jpg",
+      mapsQuery: "Lollipops Playland",
+      microNote: { id: "Tutup permanen di Google Maps", en: "Permanently closed on Maps" }
+    }
+  ],
+
+  placeToGo: [
+    {
+      destinationId: "danau-air-mancur",
+      title: { id: "Taman Utama", en: "Main Park" },
+      accessType: "ticket",
+      microNote: { id: "Dancing Fountain & danau", en: "Dancing Fountain & lake" },
+      image: "./assets/real/dancing-fountain.jpg",
+      mapsQuery: "Dancing Fountain"
+    },
+    {
+      destinationId: "gerbang-barat",
+      title: { id: "Taman Depan", en: "Front Park" },
+      accessType: "free",
+      microNote: { id: "Area publik & duduk", en: "Public park & seating" },
+      image: "./assets/real/taman-depan.jpg",
+      mapsQuery: "Taman Depan"
+    },
+    {
+      destinationId: "taman-asia-afrika",
+      title: { id: "Taman Asia Afrika", en: "Asia Africa Park" },
+      accessType: "ticket",
+      microNote: { id: "Patung & bendera KAA", en: "Historic KAA flags plaza" },
+      image: "./assets/real/taman-asia-afrika.jpg",
+      mapsQuery: "Taman Asia Afrika"
+    },
+    {
+      destinationId: "kampung-korea",
+      title: { id: "Kampoeng Korea", en: "Kampoeng Korea" },
+      accessType: "closed",
+      microNote: { id: "Area Jl. Banten 7", en: "Jl. Banten 7 area" },
+      image: "./assets/real/kampoeng-korea.jpg",
+      mapsQuery: "Kampoeng Korea"
+    },
+    {
+      destinationId: "mushalla",
+      title: { id: "Toilet & Mushola Dalam", en: "Inner Restroom & Prayer" },
+      accessType: "free",
+      microNote: { id: "Di dalam Taman Utama", en: "Inside Main Park area" },
+      image: "./assets/real/toilet-dalam.jpg",
+      mapsQuery: "Mushalla"
+    },
+    {
+      destinationId: "parkir-utama",
+      title: { id: "Toilet Umum Luar", en: "Outer Public Restroom" },
+      accessType: "paid",
+      microNote: { id: "Dekat parkir gerbang barat", en: "Near west gate parking" },
+      image: "./assets/real/parkir-luar.jpg",
+      mapsQuery: "Parkir Utama"
     }
   ],
 
   fountainSchedule: {
     weekday: [
-      { time: "13:00", label: "13.00 WIB", isNight: false, note: "Sesi siang" },
-      { time: "14:00", label: "14.00 WIB", isNight: false, note: "Sesi siang" },
-      { time: "16:00", label: "16.00 WIB", isNight: false, note: "Sesi sore" },
-      { time: "17:00", label: "17.00 WIB", isNight: false, note: "Sesi senja" },
-      { time: "19:30", label: "19.30 WIB", isNight: true, note: "Sesi malam + tata lampu" },
-      { time: "20:30", label: "20.30 WIB", isNight: true, note: "Sesi malam + tata lampu" }
+      { time: "13:00", label: "13.00", isNight: false },
+      { time: "14:00", label: "14.00", isNight: false },
+      { time: "16:00", label: "16.00", isNight: false },
+      { time: "17:00", label: "17.00", isNight: false },
+      { time: "19:30", label: "19.30", isNight: true },
+      { time: "20:30", label: "20.30", isNight: true }
     ],
     weekend: [
-      { time: "13:00", label: "13.00 WIB", isNight: false, note: "Sesi siang" },
-      { time: "14:00", label: "14.00 WIB", isNight: false, note: "Sesi siang" },
-      { time: "15:00", label: "15.00 WIB", isNight: false, note: "Sesi sore" },
-      { time: "16:00", label: "16.00 WIB", isNight: false, note: "Sesi sore" },
-      { time: "17:00", label: "17.00 WIB", isNight: false, note: "Sesi senja" },
-      { time: "18:30", label: "18.30 WIB", isNight: true, note: "Sesi petang + tata lampu" },
-      { time: "19:30", label: "19.30 WIB*", isNight: true, note: "Sesi tambahan malam (sesuai kondisi)" },
-      { time: "20:30", label: "20.30 WIB*", isNight: true, note: "Sesi tambahan malam (sesuai kondisi)" }
-    ],
-    disclaimer: "*Sesi tambahan malam di akhir pekan menyesuaikan kondisi cuaca dan agenda panggung. Jadwal dapat berubah sewaktu-waktu."
+      { time: "13:00", label: "13.00", isNight: false },
+      { time: "14:00", label: "14.00", isNight: false },
+      { time: "15:00", label: "15.00", isNight: false },
+      { time: "16:00", label: "16.00", isNight: false },
+      { time: "17:00", label: "17.00", isNight: false },
+      { time: "18:30", label: "18.30", isNight: true },
+      { time: "19:30", label: "19.30*", isNight: true },
+      { time: "20:30", label: "20.30*", isNight: true }
+    ]
   },
 
-  areasComparison: [
+  culinaryDirectory: [
     {
-      id: "gratis",
-      title: "Area Akses Gratis",
-      badge: "Gratis",
-      badgeClass: "badge-free",
-      subtitle: "Tanpa tiket loket taman — hanya bayar parkir kendaraan jika membawa kendaraan.",
-      items: [
-        "Koridor Jl. Banten & Lingkar Komersial Luar (Bagi Kopi, Gubug Makan Mang Engking, Tedja x Invalogi, Nats Time, Monday Co, McDonald's, Solaria, Ludo Sports Kitchen, Steak Ranjang, Nomora Cafe, Indomaret)",
-        "Kawasan AIUEO Space Food Court di lingkar barat taman",
-        "Fasilitas akses luar (Kiara Artha Parking Lot, Mushalla sisi utara, Layana Hall)"
-      ]
-    },
-    {
-      id: "tiket-taman",
-      title: "Area Tiket Masuk Taman Utama",
-      badge: "Tiket Taman",
-      badgeClass: "badge-ticket",
-      subtitle: "Rp10.000 (Weekday) · Rp15.000 (Weekend & Libur) · Anak < 6 tahun Gratis.",
-      items: [
-        "Taman Asia Afrika (monumen tokoh pelopor & deretan bendera KAA)",
-        "Danau Buatan & area menonton pertunjukan Dancing Fountain (Air Mancur Menari)",
-        "Jalur jogging track, taman lampion malam, ruang hijau dalam taman, dan panggung hiburan akhir pekan"
-      ]
-    },
-    {
-      id: "berbayar-khusus",
-      title: "Wahana & Fasilitas Berbayar Terpisah",
-      badge: "Berbayar",
-      badgeClass: "badge-paid",
-      subtitle: "Pengelolaan terpisah; dikenakan tarif tiket wahana atau biaya sewa di gerai masing-masing.",
-      items: [
-        "Padel Co. Semi Outdoor (sewa lapangan padel per jam)",
-        "Papa Skuter, Fely E-Bike, Sepeda Gowes, Bus Trem Keliling, & Mini Car Anak",
-        "Quad Inline Skate Le93nd & SPINMASTER Billiard",
-        "Catatan pembaruan: Lollipop's Playland dan Kampung Korea (Jl. Banten No. 7) berstatus tutup permanen di Google Maps; Papa Dino pindah ke Puncak"
-      ]
-    }
-  ],
-
-  wahanaList: [
-    {
-      id: "bus-trem",
-      name: "Bus Trem / Kereta Keliling",
-      price: "Rp7.000 – Rp10.000 / orang",
-      duration: "2 kali putaran taman",
-      note: "Berangkat dari plaza barat dekat Papa Skuter untuk mengelilingi danau dan taman.",
-      badge: "Berbayar",
-      destinationId: "papa-skuter"
-    },
-    {
-      id: "sepeda-gowes",
-      name: "Penyewaan Sepeda Gowes (Papa Gowes)",
-      price: "Rp15.000 – Rp25.000 / unit",
-      duration: "Per jam",
-      note: "Tersedia jalur sepeda aman mengelilingi ruang terbuka hijau.",
-      badge: "Berbayar",
-      destinationId: "papa-skuter"
-    },
-    {
-      id: "skuter-listrik",
-      name: "Skuter Listrik / Otoped (Papa Skuter)",
-      price: "Rp30.000 – Rp45.000 / unit",
-      duration: "30 menit",
-      note: "Berlokasi di sebelah Solaria; umumnya memerlukan jaminan kartu identitas (KTP/SIM).",
-      badge: "Berbayar",
-      destinationId: "papa-skuter"
-    },
-    {
-      id: "ebike-skate",
-      name: "Fely E-Bike & Quad Inline Skate Le93nd",
-      price: "Mulai Rp25.000 – Rp45.000",
-      duration: "Per sesi",
-      note: "Paviliun sewa sepeda listrik dan arena sepatu roda di sisi barat laut taman.",
-      badge: "Berbayar",
-      destinationId: "ebike-inline-skate"
-    },
-    {
-      id: "spinmaster",
-      name: "SPINMASTER Billiard Kiara Artha Park",
-      price: "Tarif sewa meja per jam",
-      duration: "Harian",
-      note: "Arena biliar indoor tepat di samping Papa Skuter pada lingkar barat taman.",
-      badge: "Berbayar",
-      destinationId: "spinmaster"
-    },
-    {
-      id: "padel-co",
-      name: "Padel Co. Semi Outdoor",
-      price: "Tarif sewa lapangan per jam",
-      duration: "Buka 06.00 – 01.00 WIB",
-      note: "4 lapangan super panoramic glass court semi-outdoor di sisi utara kawasan.",
-      badge: "Berbayar",
-      destinationId: "padel-co"
-    },
-    {
-      id: "jogging-track",
-      name: "Jogging Track & Taman Asia Afrika",
-      price: "Mengikuti HTM Taman",
-      duration: "09.00 – 21.00 WIB",
-      note: "Jalur lari pagi/sore dan ruang publik terbuka di dalam kawasan taman.",
-      badge: "Tiket Taman",
-      destinationId: "jogging-track"
-    },
-    {
-      id: "lollipops",
-      name: "Area Lollipop's Playland (Info Status)",
-      price: "Tutup Permanen",
-      duration: "Tidak beroperasi",
-      note: "Lokasi eks Lollipop's di sisi timur danau tercatat tutup permanen di Google Maps.",
-      badge: "Tutup",
-      destinationId: "lollipops-playland"
-    }
-  ],
-
-  culinaryZones: [
-    {
-      id: "barat-banten",
-      zoneName: "Zona 1: Koridor Barat — Jl. Banten",
-      locationNote: "Sisi Barat Kawasan · Sepanjang Jl. Banten & Dekat Parkir Utama",
-      accessBadge: "Gratis",
+      name: "Gubug Makan Mang Engking",
+      foodCategory: "meals",
+      menuTags: { id: "Saung Sunda · Seafood", en: "Sundanese · Seafood" },
+      shortPrice: { id: "Rp45rb–150rb", en: "IDR 45k–150k" },
       destinationId: "mang-engking",
-      tenants: [
-        { name: "Bagi Kopi Kiara Artha", type: "Kafe Outdoor", detail: "Jl. Banten No. 7 pojok barat laut; kopi, non-kopi, rice bowl, dimsum", price: "Rp22.000 – Rp50.000", destinationId: "bagi-kopi" },
-        { name: "Gubug Makan Mang Engking", type: "Resto Keluarga Sunda", detail: "Sisi barat laut utara parkir; saung di atas kolam, udang bakar madu, gurame", price: "Rp45.000 – Rp150.000", destinationId: "mang-engking" },
-        { name: "Tedja Coffee Kiara Artha x Invalogi", type: "Kafe Tematik", detail: "Jl. Banten No. 10A tepat di selatan gerbang barat; konsep Japan Retro Futurism", price: "Rp25.000 – Rp55.000", destinationId: "invalogi-coffee" },
-        { name: "Nats Time Coffee & Resto", type: "Kafe & Resto", detail: "Jl. Banten No. 7; menu kopi dan hidangan santai", price: "Rp28.000 – Rp85.000", destinationId: "nats-time" },
-        { name: "Kawasan Kampung Korea (Jl. Banten No. 7)", type: "Area Tematik", detail: "Titik eks sentra street food Korea di Jl. Banten No. 7; tercatat tutup permanen di Google Maps", price: "—", destinationId: "kampung-korea", accessOverride: "Tutup" }
-      ]
+      lat: -6.915165,
+      lng: 107.641000,
+      image: "./assets/real/gubug-mang-engking.jpg",
+      mapsQuery: "Gubug Makan Mang Engking"
     },
     {
-      id: "lingkar-barat",
-      zoneName: "Zona 2: AIUEO Space & Lingkar Barat Taman",
-      locationNote: "Lingkar Barat Jl. Kiara Artha · Jl. Banten No. 12 C10",
-      accessBadge: "Gratis",
+      name: "Tazawa Ramen (AIUEO)",
+      foodCategory: "meals",
+      menuTags: { id: "Ramen · Gyoza", en: "Ramen · Gyoza" },
+      shortPrice: { id: "Rp30rb–60rb", en: "IDR 30k–60k" },
       destinationId: "aiueo-space",
-      tenants: [
-        { name: "Tazawa Ramen (AIUEO Space)", type: "Kuliner Jepang", detail: "Ramen autentik & hidangan pendamping di area AIUEO Space", price: "Rp30.000 – Rp60.000", destinationId: "aiueo-space", lat: -6.915738, lng: 107.641698 },
-        { name: "Lukulokal (AIUEO Space)", type: "Bakery & Pastry", detail: "Aneka roti lembut, pastry, dan minuman ringan di AIUEO Space", price: "Rp15.000 – Rp40.000", destinationId: "aiueo-space", lat: -6.915773, lng: 107.641745 },
-        { name: "Pizza Head, Raja Se'i, Xi Ji & Joomba", type: "Tenant AIUEO Space", detail: "Pizza gaya Barat, daging asap se'i, ayam goreng Taiwan, jus & bubble tea", price: "Rp18.000 – Rp85.000", destinationId: "aiueo-space" },
-        { name: "Solaria - Kiara Artha Park", type: "Restoran Keluarga", detail: "Lingkar barat sebelah Papa Skuter; nasi goreng, mie, olahan ayam Nusantara/Western", price: "Rp35.000 – Rp70.000", destinationId: "solaria" }
-      ]
+      lat: -6.915738,
+      lng: 107.641698,
+      image: "./assets/real/tazawa.jpg",
+      mapsQuery: "Tazawa Ramen"
     },
     {
-      id: "lingkar-selatan",
-      zoneName: "Zona 3: Lingkar Selatan & Tenggara Taman",
-      locationNote: "Sisi Selatan – Tenggara Jl. Kiara Artha · Menghadap Danau",
-      accessBadge: "Gratis",
-      destinationId: "monday-co",
-      tenants: [
-        { name: "Monday Co Kiara Artha Park", type: "Kafe 24 Jam", detail: "Sisi selatan menghadap danau; interior daur ulang plastik, favorit untuk WFC", price: "Rp25.000 – Rp55.000", destinationId: "monday-co" },
-        { name: "Ludo Sports Kitchen and Coffee", type: "Sports Kitchen & Bar", detail: "Blok F&B 4 Kav C21 sisi barat daya; menu Western/lokal, nobar, dan live music", price: "Rp35.000 – Rp110.000", destinationId: "ludo-sport-kitchen" },
-        { name: "McDonald's - Kiara Artha Park", type: "Restoran Cepat Saji 24 Jam", detail: "Sisi tenggara dekat gerbang Jl. Ibrahim Adjie; burger, ayam goreng, McCafe", price: "Rp25.000 – Rp75.000", destinationId: "mcdonalds" },
-        { name: "Indomaret & Point Coffee", type: "Ritel & Kopi Praktis", detail: "Sisi selatan lingkaran; kebutuhan harian, es krim, camilan, dan kopi", price: "Rp8.000 – Rp30.000", destinationId: "indomaret" }
-      ]
+      name: "Solaria Kiara Artha",
+      foodCategory: "meals",
+      menuTags: { id: "Nasi Goreng · Mie", en: "Fried Rice · Noodles" },
+      shortPrice: { id: "Rp35rb–70rb", en: "IDR 35k–70k" },
+      destinationId: "solaria",
+      lat: -6.916284,
+      lng: 107.641602,
+      image: "./assets/real/solaria.jpeg",
+      mapsQuery: "Solaria"
     },
     {
-      id: "lingkar-timur",
-      zoneName: "Zona 4: Ruko Timur & Area Tengah/Danau",
-      locationNote: "Blok B Sisi Timur (Dekat Gerbang Ibrahim Adjie) & Area Danau",
-      accessBadge: "Gratis",
+      name: "Ludo Sports Kitchen",
+      foodCategory: "meals",
+      menuTags: { id: "Western · Nobar", en: "Western · Sports" },
+      shortPrice: { id: "Rp35rb–110rb", en: "IDR 35k–110k" },
+      destinationId: "ludo-sport-kitchen",
+      lat: -6.916825,
+      lng: 107.641843,
+      image: "./assets/real/ludo.jpg",
+      mapsQuery: "Ludo Sports Kitchen"
+    },
+    {
+      name: "McDonald's Kiara Artha",
+      foodCategory: "meals",
+      menuTags: { id: "Burger · Ayam 24J", en: "Burgers · 24H" },
+      shortPrice: { id: "Rp25rb–75rb", en: "IDR 25k–75k" },
+      destinationId: "mcdonalds",
+      lat: -6.916812,
+      lng: 107.642704,
+      image: "./assets/real/mcd.webp",
+      mapsQuery: "McDonald's"
+    },
+    {
+      name: "Steak Ranjang (Blok B)",
+      foodCategory: "meals",
+      menuTags: { id: "Steak · Panggang", en: "Grilled Steaks" },
+      shortPrice: { id: "Rp30rb–85rb", en: "IDR 30k–85k" },
       destinationId: "ruko-timur",
-      tenants: [
-        { name: "Steak Ranjang Kiara Artha Park", type: "Steak & Resto", detail: "Ruko Bisnis Blok B sisi timur lingkaran; aneka steak dan hidangan panggang", price: "Rp30.000 – Rp85.000", destinationId: "ruko-timur", lat: -6.916150, lng: 107.643420 },
-        { name: "Nomora Cafe", type: "Kafe & Tempat Nongkrong", detail: "Ruko Blok B22 sisi timur/tenggara lingkaran dekat gerbang Ibrahim Adjie", price: "Rp22.000 – Rp60.000", destinationId: "ruko-timur", lat: -6.916484, lng: 107.643508 },
-        { name: "Stand UMKM / Bazar Kuliner Tepi Danau", type: "Food Court & Event Berkala", detail: "Gerai UMKM kuliner & jajanan malam yang hadir saat jam operasional atau event akhir pekan di area danau", price: "Rp15.000 – Rp45.000", destinationId: "danau-air-mancur", lat: -6.916404, lng: 107.642318, accessOverride: "Tiket Taman" }
-      ]
-    }
-  ],
-
-  facilities: [
-    {
-      name: "Kiara Artha Parking Lot (Parkir Utama)",
-      detail: "Parkir motor & mobil luas di sisi barat dengan pembayaran cashless (QRIS & E-Money).",
-      destinationId: "parkir-utama"
+      lat: -6.916150,
+      lng: 107.643420,
+      image: "./assets/real/steakranjang.jpg",
+      mapsQuery: "Steak Ranjang"
     },
     {
-      name: "Mushalla Kiara Artha Park",
-      detail: "Tempat ibadah bersih dengan ruang wudu di sisi utara dalam kawasan taman.",
-      destinationId: "mushalla"
+      name: "Raja Se'i & Pizza Head",
+      foodCategory: "meals",
+      menuTags: { id: "Se'i · Pizza", en: "Smoked Beef · Pizza" },
+      shortPrice: { id: "Rp25rb–85rb", en: "IDR 25k–85k" },
+      destinationId: "aiueo-space",
+      lat: -6.915875,
+      lng: 107.641759,
+      image: "./assets/real/pizza-head.jpg",
+      mapsQuery: "AIUEO Space Food Court"
     },
     {
-      name: "Layana Hall Kiara Artha Park",
-      detail: "Gedung serbaguna dan venue acara di sisi barat laut lingkaran taman.",
-      destinationId: "layana-hall"
+      name: "Bagi Kopi Kiara Artha",
+      foodCategory: "drinks",
+      menuTags: { id: "Kopi · Non-Kopi", en: "Coffee · Drinks" },
+      shortPrice: { id: "Rp22rb–50rb", en: "IDR 22k–50k" },
+      destinationId: "bagi-kopi",
+      lat: -6.914901,
+      lng: 107.640584,
+      image: "./assets/real/bagi-kopi.jpg",
+      mapsQuery: "Bagi Kopi"
     },
     {
-      name: "Jogging Track & Jalur Sepeda",
-      detail: "Lintasan rapi mengitari danau buatan dan ruang terbuka hijau ± 2,9 Ha.",
-      destinationId: "jogging-track"
+      name: "Monday Co Kiara Artha",
+      foodCategory: "drinks",
+      menuTags: { id: "Kopi 24J · WFC", en: "24H Coffee · WFC" },
+      shortPrice: { id: "Rp25rb–55rb", en: "IDR 25k–55k" },
+      destinationId: "monday-co",
+      lat: -6.916813,
+      lng: 107.642148,
+      image: "./assets/real/monday-co.webp",
+      mapsQuery: "Monday Co"
     },
     {
-      name: "Taman Asia Afrika & Spot Foto",
-      detail: "Deretan bendera peserta KAA, monumen tokoh, dan dekorasi lampu tepi danau.",
-      destinationId: "taman-asia-afrika"
+      name: "Tedja Coffee x Invalogi",
+      foodCategory: "drinks",
+      menuTags: { id: "Manual Brew · Latte", en: "Manual Brew · Latte" },
+      shortPrice: { id: "Rp25rb–55rb", en: "IDR 25k–55k" },
+      destinationId: "invalogi-coffee",
+      lat: -6.916376,
+      lng: 107.640466,
+      image: "./assets/real/invalogi.jpg",
+      mapsQuery: "Tedja Coffee Invalogi"
     },
     {
-      name: "Gerbang Barat & Gerbang Timur",
-      detail: "Akses masuk-keluar melalui Jl. Banten (Barat) maupun Jl. Ibrahim Adjie (Timur).",
-      destinationId: "gerbang-barat"
+      name: "Nats Time Coffee",
+      foodCategory: "drinks",
+      menuTags: { id: "Kopi · Santai", en: "Coffee · Hangout" },
+      shortPrice: { id: "Rp28rb–85rb", en: "IDR 28k–85k" },
+      destinationId: "nats-time",
+      lat: -6.915679,
+      lng: 107.640638,
+      image: "./assets/real/nats.jpg",
+      mapsQuery: "Nats Time Coffee"
     },
     {
-      name: "Indomaret & Akses ATM Terdekat",
-      detail: "Minimarket di sisi selatan lingkaran serta akses ATM di koridor Jl. Banten / Kiaracondong.",
-      destinationId: "indomaret"
-    }
-  ],
-
-  updates: [
-    {
-      date: "November 2026",
-      tag: "Event Akhir Pekan",
-      tone: "event",
-      title: "Program Hiburan \"Sarerea Seru Ngariung\"",
-      summary: "Panggung hiburan akhir pekan gratis (cukup tiket masuk taman) menghadirkan Zumba komunitas, live music, K-Pop in Public bersama XP Team, serta Live DJ & Karaoke (edisi terbaru 21–22 Nov 2026).",
-      source: "Instagram @kiaraarthapark"
+      name: "Nomora Cafe (Blok B22)",
+      foodCategory: "drinks",
+      menuTags: { id: "Kafe · Nongkrong", en: "Cafe · Chill Spot" },
+      shortPrice: { id: "Rp22rb–60rb", en: "IDR 22k–60k" },
+      destinationId: "ruko-timur",
+      lat: -6.916484,
+      lng: 107.643508,
+      image: "./assets/real/nomora.jpg",
+      mapsQuery: "Nomora Cafe"
     },
     {
-      date: "Menjelang Desember 2026",
-      tag: "Agenda Libur Akhir Tahun",
-      tone: "event",
-      title: "Persiapan Bazar Kuliner & Event Nataru",
-      summary: "Secara rutin menjelang libur Natal & Tahun Baru, Kiara Artha Park merilis agenda bazar UMKM, festival tematik, dan jadwal hiburan tambahan melalui Instagram Story @kiaraarthapark.",
-      source: "linktr.ee/kiaraarthapark"
+      name: "Joomba & Boboutea (AIUEO)",
+      foodCategory: "drinks",
+      menuTags: { id: "Jus · Boba", en: "Juice · Boba" },
+      shortPrice: { id: "Rp18rb–35rb", en: "IDR 18k–35k" },
+      destinationId: "aiueo-space",
+      lat: -6.915875,
+      lng: 107.641759,
+      image: "./assets/real/foodcourt-kiara.jpg",
+      mapsQuery: "AIUEO Space"
     },
     {
-      date: "Terbaru 2025–2026",
-      tag: "Fasilitas & Tenant Aktif",
-      tone: "positive",
-      title: "Lapangan Padel Co., Kafe 24 Jam & Ruko Timur",
-      summary: "Tersedia 4 lapangan Padel Co. Semi Outdoor di sisi utara (06.00–01.00 WIB), Monday Co & McDonald's 24 jam di sisi selatan, serta tenant baru di Ruko Blok B Timur.",
-      source: "Update Kawasan & Google Maps"
+      name: "Lukulokal (AIUEO)",
+      foodCategory: "snacks",
+      menuTags: { id: "Roti · Pastry", en: "Bread · Pastry" },
+      shortPrice: { id: "Rp15rb–40rb", en: "IDR 15k–40k" },
+      destinationId: "aiueo-space",
+      lat: -6.915773,
+      lng: 107.641745,
+      image: "./assets/real/lukulokal.jpg",
+      mapsQuery: "Lukulokal"
     },
     {
-      date: "Info Status Wahana",
-      tag: "Penting · Perubahan Lokasi",
-      tone: "important",
-      title: "Status Papa Dino, Lollipop's & Kampung Korea",
-      summary: "Papa Dino sudah pindah ke Puncak, Bogor (sejak akhir Des 2024). Pada Google Maps, POI Kampung Korea (Jl. Banten No. 7) dan Lollipop's Playland saat ini tercatat tutup permanen.",
-      source: "Verifikasi Google Maps"
+      name: "Xi Ji Street Snack",
+      foodCategory: "snacks",
+      menuTags: { id: "Ayam Krispi", en: "Crispy Chicken" },
+      shortPrice: { id: "Rp20rb–40rb", en: "IDR 20k–40k" },
+      destinationId: "aiueo-space",
+      lat: -6.915875,
+      lng: 107.641759,
+      image: "./assets/real/xiji.jpg",
+      mapsQuery: "AIUEO Space Food Court"
     },
     {
-      date: "Info Festival Tahunan",
-      tag: "Arsip Festival",
-      tone: "archive",
-      title: "Tuan Rumah Festival Besar Kota Bandung",
-      summary: "Menjadi lokasi acara berskala besar sepanjang tahun seperti Come See Mie Fest 2026 (Juli), Maxim Zumba Akbar 2026 (Mei), West Java Festival, dan Bandung Fair.",
-      source: "Arsip Event Resmi"
+      name: "Indomaret & Point Coffee",
+      foodCategory: "snacks",
+      menuTags: { id: "Snack · Kopi", en: "Snacks · Coffee" },
+      shortPrice: { id: "Rp8rb–30rb", en: "IDR 8k–30k" },
+      destinationId: "indomaret",
+      lat: -6.917011,
+      lng: 107.642271,
+      image: "./assets/real/indomaret.jpg",
+      mapsQuery: "Indomaret Point Coffee"
+    },
+    {
+      name: "Stand UMKM Tepi Danau",
+      foodCategory: "snacks",
+      menuTags: { id: "Jajanan Danau", en: "Lakeside Snacks" },
+      shortPrice: { id: "Rp15rb–45rb", en: "IDR 15k–45k" },
+      destinationId: "danau-air-mancur",
+      lat: -6.916404,
+      lng: 107.642318,
+      image: "./assets/real/stand.jpg",
+      mapsQuery: "Food Court Tepi Danau"
     }
   ]
 };
