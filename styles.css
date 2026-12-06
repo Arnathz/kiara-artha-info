@@ -1927,3 +1927,7 @@ button {
     scroll-behavior: auto !important;
   }
 }
+
+.maps-photo-badge {
+  display: none !important;
+}
