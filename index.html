@@ -1,0 +1,543 @@
+<!DOCTYPE html>
+<html lang="id" data-type="place">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Kiara Guide — Kiara Artha Park Bandung</title>
+  <meta name="description" content="Kiara Guide: Panduan pengunjung Kiara Artha Park Bandung dengan peta interaktif, jadwal Dancing Fountain, 17 lokasi kuliner, dan direktori fasilitas." />
+  <meta name="page-type" content="place" />
+  <meta name="site-kind" content="other" />
+  <meta name="page-kind" content="place" />
+  <meta name="theme-color" content="#0B0B24" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@500;600;700&family=Plus+Jakarta+Sans:wght@700;800&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="./styles.css" />
+  <script src="https://cdn.jsdelivr.net/npm/qrcode-generator@1.4.4/qrcode.min.js" defer></script>
+</head>
+<body>
+  <!-- =========================================================
+       PAGE 1: WELCOME SCREEN (#welcome)
+       ========================================================= -->
+  <section id="page-welcome" class="page-view welcome-stage" data-route="welcome" aria-label="Selamat datang di Kiara Guide">
+    <div class="welcome-media" aria-hidden="true">
+      <img
+        src="./assets/real/dancing-fountain.jpg"
+        alt="Dancing Fountain Kiara Artha Park Bandung"
+        loading="eager"
+        decoding="async"
+      />
+      <div class="welcome-scrim"></div>
+    </div>
+
+    <div class="welcome-inner">
+      <header class="welcome-top">
+        <a href="#welcome" class="wordmark">KIARA<span>GUIDE</span></a>
+        <div class="lang-switch" role="group" aria-label="Language switcher">
+          <button type="button" class="lang-btn is-active" data-lang="id" aria-pressed="true">ID</button>
+          <button type="button" class="lang-btn" data-lang="en" aria-pressed="false">EN</button>
+        </div>
+      </header>
+
+      <div class="welcome-hero">
+        <h1 class="welcome-headline" data-i18n="welcomeHeadline">Kiara Artha Park ada apa? Cek di Kiara Guide.</h1>
+        <p class="welcome-sub" data-i18n="welcomeSub">Panduan pengunjung Kiara Artha Park Bandung</p>
+
+        <div class="welcome-hooks" aria-label="Fitur utama">
+          <a href="#home" class="hook-pill hook-cyan" data-i18n="hookMap">Peta &amp; rute</a>
+          <a href="#home" class="hook-pill hook-magenta" data-welcome-jump="fountain" data-i18n="hookFountain">Jadwal fountain</a>
+          <a href="#kuliner" class="hook-pill hook-lime" data-i18n="hookFood">17 kuliner</a>
+          <a href="#fasilitas" class="hook-pill hook-magenta" data-i18n="hookFacilities">Toilet &amp; mushola</a>
+        </div>
+
+        <div class="welcome-cta-wrap">
+          <a href="#home" id="enter-guide-btn" class="btn-enter-cta">
+            <span data-i18n="welcomeCta">Klik disini untuk melihat</span>
+            <span aria-hidden="true">&rarr;</span>
+          </a>
+          <p class="welcome-domain">arnathz.github.io/kiara-artha-info</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- =========================================================
+       PAGE 2: LANDING PAGE / HALAMAN UTAMA (#home)
+       ========================================================= -->
+  <section id="page-home" class="page-view" data-route="home" aria-label="Halaman Utama Kiara Guide" hidden>
+    <!-- 1. TOP NAVIGATION BAR -->
+    <header class="app-topbar">
+      <div class="app-topbar-inner">
+        <a href="#welcome" class="wordmark">KIARA<span>GUIDE</span></a>
+        <div class="topbar-right-controls">
+          <div class="lang-switch" role="group" aria-label="Language switcher">
+            <button type="button" class="lang-btn is-active" data-lang="id" aria-pressed="true">ID</button>
+            <button type="button" class="lang-btn" data-lang="en" aria-pressed="false">EN</button>
+          </div>
+          <button type="button" id="open-qr-modal-btn" class="qr-icon-btn" aria-label="QR Code">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <rect x="3" y="3" width="7" height="7" rx="1" />
+              <rect x="14" y="3" width="7" height="7" rx="1" />
+              <rect x="3" y="14" width="7" height="7" rx="1" />
+              <path d="M14 14h3v3h-3z" />
+              <path d="M17 17h4v4h-4z" />
+            </svg>
+            <span>QR</span>
+          </button>
+        </div>
+      </div>
+    </header>
+
+    <main class="view-container home-flow">
+      <!-- 2. HERO HEADING WITH MAP/PARK BACKGROUND -->
+      <div class="home-hero-banner">
+        <img
+          src="./assets/real/kiara.jpg"
+          alt="Kawasan Danau Kiara Artha Park Bandung"
+          loading="eager"
+          decoding="async"
+        />
+        <div class="home-hero-scrim" aria-hidden="true"></div>
+        <div class="home-hero-copy">
+          <h1 class="home-hero-title" data-i18n="homeHeroTitle">Kiara Artha Park ada apa?</h1>
+          <p class="home-hero-sub" data-i18n="welcomeSub">Panduan pengunjung Kiara Artha Park Bandung</p>
+        </div>
+      </div>
+
+      <!-- 3. INTERACTIVE MAP CARD (3-STATE CHIP EXPLORATION FLOW) -->
+      <section id="home-map-card" class="map-section" aria-label="Peta interaktif dan penjelajah lokasi">
+        <div class="map-tools-row">
+          <button type="button" id="open-scan-modal-btn" class="search-trigger-bar">
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <circle cx="11" cy="11" r="8" />
+              <path d="m21 21-4.3-4.3" />
+            </svg>
+            <span data-i18n="searchTriggerPlaceholder">Cari lokasi...</span>
+          </button>
+
+          <label class="origin-pill-select" for="home-origin-select">
+            <span class="origin-prefix" data-i18n="originLabel">Dari</span>
+            <select id="home-origin-select" class="origin-select"></select>
+          </label>
+        </div>
+
+        <div class="category-chips-row" id="map-filter-chips" role="tablist" aria-label="Filter kategori peta">
+          <button type="button" class="cat-chip is-active" data-map-filter="all" data-accent="cyan" data-i18n="filterAll">Semua</button>
+          <button type="button" class="cat-chip" data-map-filter="gates" data-accent="cyan" data-i18n="filterGates">Gerbang &amp; Parkir</button>
+          <button type="button" class="cat-chip" data-map-filter="food" data-accent="lime" data-i18n="filterFood">Kuliner</button>
+          <button type="button" class="cat-chip" data-map-filter="facilities" data-accent="magenta" data-i18n="filterFacilities">Toilet &amp; Mushola</button>
+          <button type="button" class="cat-chip" data-map-filter="attractions" data-accent="magenta" data-i18n="filterAttractions">Wahana</button>
+        </div>
+
+        <div class="map-flow-card">
+          <div class="map-card-bar">
+            <div class="marker-legend" aria-label="Legenda pin">
+              <span class="legend-item"><span class="neon-dot dot-cyan"></span><span data-i18n="legendGates">Gerbang/Parkir</span></span>
+              <span class="legend-item"><span class="neon-dot dot-lime"></span><span data-i18n="filterFood">Kuliner</span></span>
+              <span class="legend-item"><span class="neon-dot dot-magenta"></span><span data-i18n="legendFacilities">Fasilitas/Wahana</span></span>
+            </div>
+            <div class="map-mode-switch" role="group" aria-label="Mode peta">
+              <button type="button" class="mode-btn is-active" data-map-type="m" data-i18n="modeMap">Peta</button>
+              <button type="button" class="mode-btn" data-map-type="k" data-i18n="modeSat">Satelit</button>
+            </div>
+          </div>
+
+          <div id="map-viewport" class="map-viewport">
+            <iframe
+              id="gmaps-preview"
+              title="Google Maps Kiara Artha Park"
+              loading="lazy"
+              referrerpolicy="no-referrer-when-downgrade"
+              allowfullscreen
+            ></iframe>
+          </div>
+
+          <div class="quick-pins-bar" id="quick-pins" aria-label="Pin lokasi cepat"></div>
+
+          <div id="chip-flow-panel" class="chip-flow-panel">
+            <!-- STATE 1: DEFAULT COMPACT ACTIVE SPOT CARD -->
+            <article id="state1-dock" class="state1-dock" aria-live="polite">
+              <button type="button" id="state1-inspect-btn" class="state1-spot-trigger">
+                <span class="state1-thumb-wrap">
+                  <img
+                    id="state1-thumb-img"
+                    src="./assets/real/gerbang-kiara.jpg"
+                    alt="Gerbang Utama (Jl. Banten)"
+                    loading="eager"
+                    decoding="async"
+                    onerror="this.parentElement.classList.add('is-fallback')"
+                  />
+                  <span class="thumb-dot-fallback" aria-hidden="true"></span>
+                </span>
+                <span class="state1-meta">
+                  <span id="state1-spot-name" class="state1-title">Gerbang Utama (Jl. Banten)</span>
+                  <span id="state1-spot-sub" class="state1-sub">Gratis · Gerbang &amp; Parkir</span>
+                </span>
+                <span class="row-chevron" aria-hidden="true">&rsaquo;</span>
+              </button>
+
+              <a
+                id="state1-route-cta"
+                href="https://www.google.com/maps/dir/?api=1&destination=-6.916192,107.640703&travelmode=walking"
+                target="_blank"
+                rel="noopener noreferrer"
+                class="cta-neon cta-cyan"
+              >
+                <span data-i18n="ctaOpenMaps">Buka Rute Google Maps</span>
+                <span aria-hidden="true">&rarr;</span>
+              </a>
+            </article>
+
+            <!-- STATE 2: FILTERED CATEGORY DRAWER -->
+            <div id="state2-drawer" class="state2-drawer" hidden>
+              <div class="drawer-header">
+                <div class="drawer-title-group">
+                  <h2 id="drawer-title" class="drawer-title">Food Court &amp; Kuliner</h2>
+                  <span id="drawer-count-badge" class="drawer-count-pill">17 Lokasi</span>
+                </div>
+              </div>
+
+              <div id="kuliner-subfilters" class="subfilter-chips-row" role="tablist" aria-label="Sub-filter kuliner" hidden>
+                <button type="button" class="sub-chip is-active" data-food-cat="all" data-i18n="culinaryAll">Semua</button>
+                <button type="button" class="sub-chip" data-food-cat="meals" data-i18n="culinaryMeals">Makanan Berat</button>
+                <button type="button" class="sub-chip" data-food-cat="drinks" data-i18n="culinaryDrinks">Kopi &amp; Minuman</button>
+                <button type="button" class="sub-chip" data-food-cat="snacks" data-i18n="culinarySnacks">Camilan</button>
+              </div>
+
+              <div id="category-list-rows" class="drawer-rows"></div>
+            </div>
+
+            <!-- STATE 3: RICH DETAIL CARD -->
+            <article id="state3-detail" class="state3-detail" aria-live="polite" hidden>
+              <div class="detail-top-actions">
+                <button type="button" id="detail-back-btn" class="detail-back-btn">
+                  <span aria-hidden="true">&larr;</span>
+                  <span data-i18n="backReset">Kembali</span>
+                </button>
+              </div>
+
+              <div id="detail-media-box" class="detail-media-box">
+                <img
+                  id="selected-dest-img"
+                  src="./assets/real/gerbang-kiara.jpg"
+                  alt="Gerbang Utama (Jl. Banten)"
+                  loading="eager"
+                  decoding="async"
+                  onerror="this.parentElement.classList.add('is-fallback')"
+                />
+                <a
+                  id="detail-maps-photos-badge"
+                  href="https://www.google.com/maps/search/?api=1&query=Kiara%20Artha%20Park%20Gerbang%20Utama%20Bandung"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  class="maps-photo-badge"
+                >
+                  <span data-i18n="mapsPhotosLabel">Foto di Maps</span>
+                  <span aria-hidden="true">&#8599;</span>
+                </a>
+                <div class="detail-arch-fallback">
+                  <span id="detail-fallback-name" class="fallback-title">Gerbang Utama</span>
+                  <a
+                    id="detail-fallback-maps-link"
+                    href="https://www.google.com/maps/search/?api=1&query=Kiara%20Artha%20Park%20Gerbang%20Utama%20Bandung"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    class="fallback-link-btn"
+                    data-i18n="fallbackBtn"
+                  >Lihat Foto di Maps &#8599;</a>
+                </div>
+              </div>
+
+              <div class="detail-body">
+                <div class="detail-badges-row">
+                  <span id="selected-dest-badge" class="status-tag tag-cyan">Gratis</span>
+                  <span id="selected-dest-category" class="detail-cat-label">Gerbang &amp; Parkir</span>
+                  <span id="selected-dest-price" class="detail-price-pill" hidden></span>
+                </div>
+                <h2 id="selected-dest-name" class="detail-spot-title">Gerbang Utama (Jl. Banten)</h2>
+                <p id="selected-dest-note" class="detail-spot-note">Pintu utama Jl. Banten</p>
+
+                <a
+                  id="gmaps-directions-link"
+                  href="https://www.google.com/maps/dir/?api=1&destination=-6.916192,107.640703&travelmode=walking"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  class="cta-neon cta-cyan"
+                >
+                  <span data-i18n="ctaOpenMaps">Buka Rute Google Maps</span>
+                  <span aria-hidden="true">&rarr;</span>
+                </a>
+
+                <p class="detail-origin-caption">
+                  <span data-i18n="originLabel">Dari</span>:
+                  <span id="detail-origin-text">Lokasi Saya (GPS)</span>
+                </p>
+              </div>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <!-- 4. DANCING FOUNTAIN SCHEDULE CARD -->
+      <section id="home-fountain" class="fountain-card" aria-label="Jadwal Dancing Fountain">
+        <div class="fountain-card-top">
+          <div class="live-status-pill">
+            <span class="live-dot" aria-hidden="true"></span>
+            <span id="park-live-status">Buka &bull; WIB</span>
+          </div>
+          <span class="fountain-fee-tag" data-i18n="fountainTicketMini">HTM Rp10rb / Rp15rb</span>
+        </div>
+
+        <div class="fountain-next-wrap">
+          <span class="fountain-kicker" data-i18n="fountainTitle">Jadwal Dancing Fountain</span>
+          <div class="fountain-next-row">
+            <strong id="fountain-next-big" class="fountain-next-time">19.30 WIB</strong>
+          </div>
+        </div>
+
+        <div class="fountain-schedule-lines">
+          <p id="fountain-weekday-line" class="fountain-line">Weekday: 13:00, 14:00, 16:00, 17:00, 19:30, 20:30</p>
+          <p id="fountain-weekend-line" class="fountain-line">Weekend: 13:00, 14:00, 15:00, 16:00, 17:00, 18:30, 19:30, 20:30</p>
+        </div>
+
+        <p class="fountain-loc-footer" data-i18n="fountainFooterTag">Taman Utama · wajib tiket</p>
+      </section>
+
+      <!-- 5. 2-COLUMN NAVIGATION CARDS TO DEDICATED PAGES -->
+      <section class="page-nav-grid" aria-label="Jelajahi direktori lengkap">
+        <a href="#kuliner" class="nav-portal-card portal-lime">
+          <div class="portal-top">
+            <span class="portal-big-num">17</span>
+          </div>
+          <h2 class="portal-title" data-i18n="portalKulinerTitle">Spot Kuliner</h2>
+          <p class="portal-sub" data-i18n="portalKulinerSub">Foodcourt, Cafe</p>
+          <span class="portal-action" data-i18n="portalKulinerCta">Buka Halaman Kuliner &rarr;</span>
+        </a>
+
+        <a href="#fasilitas" class="nav-portal-card portal-magenta">
+          <div class="portal-top">
+            <span class="portal-icon-box" aria-hidden="true">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <circle cx="12" cy="11" r="7" />
+                <circle cx="12" cy="11" r="2" />
+                <path d="m12 4-4 17" />
+                <path d="m12 4 4 17" />
+              </svg>
+            </span>
+          </div>
+          <h2 class="portal-title" data-i18n="portalFasilitasTitle">Fasilitas &amp; Zona</h2>
+          <p class="portal-sub" data-i18n="portalFasilitasSub">Pintu, mushola, wahana</p>
+          <span class="portal-action" data-i18n="portalFasilitasCta">Lihat Semua Fasilitas &rarr;</span>
+        </a>
+      </section>
+
+      <!-- 6. OFFICIAL INFO & CHANNELS FOOTER -->
+      <footer id="home-footer" class="home-footer">
+        <div class="share-footer-card">
+          <div class="share-row">
+            <button type="button" id="copy-share-link-btn" class="share-copy-btn" data-i18n="shareBtnText">
+              Salin link ini untuk membagikan
+            </button>
+            <span class="share-domain">arnathz.github.io/kiara-artha-info</span>
+          </div>
+
+          <div class="official-row">
+            <span class="official-label" data-i18n="officialTitle">Kanal Informasi Resmi</span>
+            <div class="official-links">
+              <a href="https://www.instagram.com/kiaraarthapark/" target="_blank" rel="noopener noreferrer" class="official-pill">
+                <span>IG @kiaraarthapark</span>
+                <span aria-hidden="true">&#8599;</span>
+              </a>
+              <a href="https://www.tiktok.com/@kiaraarthapark" target="_blank" rel="noopener noreferrer" class="official-pill">
+                <span>TikTok @kiaraarthapark</span>
+                <span aria-hidden="true">&#8599;</span>
+              </a>
+            </div>
+          </div>
+        </div>
+      </footer>
+    </main>
+  </section>
+
+  <!-- =========================================================
+       PAGE 3: DEDICATED CULINARY DIRECTORY PAGE (#kuliner)
+       ========================================================= -->
+  <section id="page-kuliner" class="page-view" data-route="kuliner" aria-label="Spot Kuliner dan Food Court" hidden>
+    <header class="subpage-topbar">
+      <div class="subpage-topbar-inner">
+        <div class="subpage-nav-row">
+          <a href="#home" class="back-home-btn">
+            <span aria-hidden="true">&larr;</span>
+            <span data-i18n="backHome">Kembali ke Beranda</span>
+          </a>
+          <div class="lang-switch" role="group" aria-label="Language switcher">
+            <button type="button" class="lang-btn is-active" data-lang="id" aria-pressed="true">ID</button>
+            <button type="button" class="lang-btn" data-lang="en" aria-pressed="false">EN</button>
+          </div>
+        </div>
+
+        <div class="subpage-title-row">
+          <h1 class="subpage-title" data-i18n="kulinerPageTitle">Spot Kuliner &amp; Food Court</h1>
+          <span id="kuliner-page-count" class="count-badge badge-lime">17 Lokasi</span>
+        </div>
+      </div>
+    </header>
+
+    <main class="view-container subpage-body">
+      <div class="subpage-controls">
+        <label class="origin-pill-select origin-full-mobile" for="kuliner-origin-select">
+          <span class="origin-prefix" data-i18n="originLabel">Dari</span>
+          <select id="kuliner-origin-select" class="origin-select"></select>
+        </label>
+
+        <div class="category-chips-row" id="kuliner-page-filters" role="tablist" aria-label="Filter kategori kuliner">
+          <button type="button" class="cat-chip is-active" data-kuliner-cat="all" data-accent="lime" data-i18n="culinaryAll">Semua</button>
+          <button type="button" class="cat-chip" data-kuliner-cat="meals" data-accent="lime" data-i18n="culinaryMeals">Makanan Berat</button>
+          <button type="button" class="cat-chip" data-kuliner-cat="drinks" data-accent="lime" data-i18n="culinaryDrinks">Kopi &amp; Minuman</button>
+          <button type="button" class="cat-chip" data-kuliner-cat="snacks" data-accent="lime" data-i18n="culinarySnacks">Camilan</button>
+        </div>
+      </div>
+
+      <div id="kuliner-page-grid" class="directory-grid-2"></div>
+    </main>
+  </section>
+
+  <!-- =========================================================
+       PAGE 4: DEDICATED FACILITIES & ZONES PAGE (#fasilitas)
+       ========================================================= -->
+  <section id="page-fasilitas" class="page-view" data-route="fasilitas" aria-label="Fasilitas dan Zona Taman" hidden>
+    <header class="subpage-topbar">
+      <div class="subpage-topbar-inner">
+        <div class="subpage-nav-row">
+          <a href="#home" class="back-home-btn">
+            <span aria-hidden="true">&larr;</span>
+            <span data-i18n="backHome">Kembali ke Beranda</span>
+          </a>
+          <div class="lang-switch" role="group" aria-label="Language switcher">
+            <button type="button" class="lang-btn is-active" data-lang="id" aria-pressed="true">ID</button>
+            <button type="button" class="lang-btn" data-lang="en" aria-pressed="false">EN</button>
+          </div>
+        </div>
+
+        <div class="subpage-title-row">
+          <h1 class="subpage-title" data-i18n="fasilitasPageTitle">Fasilitas &amp; Zona Taman</h1>
+          <span id="fasilitas-page-count" class="count-badge badge-magenta">15 Lokasi</span>
+        </div>
+      </div>
+    </header>
+
+    <main class="view-container subpage-body">
+      <!-- PARK ZONING & SAFETY BANNER -->
+      <section class="zoning-banner-card" aria-label="Ringkasan zonasi dan keselamatan">
+        <div class="zoning-2x2">
+          <div class="zone-summary-item">
+            <span class="zone-summary-name" data-i18n="zoneMainTitle">Taman Utama</span>
+            <span class="status-tag tag-magenta" data-i18n="badgeTicket">Tiket</span>
+          </div>
+          <div class="zone-summary-item">
+            <span class="zone-summary-name" data-i18n="zoneFrontTitle">Taman Depan</span>
+            <span class="status-tag tag-cyan" data-i18n="badgeFree">Gratis</span>
+          </div>
+          <div class="zone-summary-item">
+            <span class="zone-summary-name" data-i18n="zoneInnerToiletTitle">Toilet &amp; Mushola Dalam</span>
+            <span class="status-tag tag-cyan" data-i18n="badgeFree">Gratis</span>
+          </div>
+          <div class="zone-summary-item">
+            <span class="zone-summary-name" data-i18n="zoneOuterToiletTitle">Toilet Umum Luar</span>
+            <span class="status-tag tag-magenta" data-i18n="badgePaid">Berbayar</span>
+          </div>
+        </div>
+
+        <div class="zoning-safety-bar" role="note">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M12 3 2 20h20L12 3z" />
+            <path d="M12 10v4" />
+            <path d="M12 17h.01" />
+          </svg>
+          <span data-i18n="safetyAlert">Waspada jalur sepeda di Taman Utama</span>
+        </div>
+      </section>
+
+      <div class="subpage-controls">
+        <label class="origin-pill-select origin-full-mobile" for="fasilitas-origin-select">
+          <span class="origin-prefix" data-i18n="originLabel">Dari</span>
+          <select id="fasilitas-origin-select" class="origin-select"></select>
+        </label>
+
+        <div class="category-chips-row" id="fasilitas-page-filters" role="tablist" aria-label="Filter fasilitas dan zona">
+          <button type="button" class="cat-chip is-active" data-fasilitas-cat="all" data-accent="magenta" data-i18n="filterAll">Semua</button>
+          <button type="button" class="cat-chip" data-fasilitas-cat="gates" data-accent="cyan" data-i18n="filterGates">Gerbang &amp; Parkir</button>
+          <button type="button" class="cat-chip" data-fasilitas-cat="facilities" data-accent="magenta" data-i18n="filterFacilities">Toilet &amp; Mushola</button>
+          <button type="button" class="cat-chip" data-fasilitas-cat="attractions" data-accent="magenta" data-i18n="filterAttractions">Wahana</button>
+        </div>
+      </div>
+
+      <div id="fasilitas-page-grid" class="directory-grid-2"></div>
+    </main>
+  </section>
+
+  <!-- MODAL: PILIH TUJUAN CEPAT -->
+  <div id="scan-modal" class="dialog-overlay" role="dialog" aria-modal="true" aria-labelledby="scan-modal-title" hidden>
+    <div class="dialog-panel">
+      <div class="dialog-head">
+        <div>
+          <span class="dialog-eyebrow" data-i18n="modalEyebrow">Navigasi Cepat</span>
+          <h2 id="scan-modal-title" class="dialog-title" data-i18n="modalTitle">Pilih Titik Tujuan</h2>
+        </div>
+        <button type="button" id="close-scan-modal-btn" class="dialog-close" aria-label="Close">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true">
+            <path d="M18 6 6 18" />
+            <path d="m6 6 12 12" />
+          </svg>
+        </button>
+      </div>
+      <div class="dialog-filters">
+        <label class="field-stack">
+          <span data-i18n="modalOriginLabel">Titik Awal</span>
+          <select id="modal-origin-select" class="select-input"></select>
+        </label>
+        <input
+          type="search"
+          id="modal-dest-search"
+          class="search-field"
+          placeholder="Cari gerbang, kuliner, mushola, padel..."
+          data-i18n-placeholder="modalSearchPlaceholder"
+          aria-label="Cari tujuan"
+        />
+      </div>
+      <div id="modal-dest-list" class="dialog-list"></div>
+    </div>
+  </div>
+
+  <!-- MODAL: QR WEB POCKET -->
+  <div id="qr-modal" class="dialog-overlay" role="dialog" aria-modal="true" aria-labelledby="qr-modal-title" hidden>
+    <div class="dialog-panel dialog-panel-sm">
+      <div class="dialog-head">
+        <div>
+          <span class="dialog-eyebrow" data-i18n="qrEyebrow">QR Scan Guide</span>
+          <h2 id="qr-modal-title" class="dialog-title" data-i18n="qrTitle">QR Kiara Guide</h2>
+        </div>
+        <button type="button" id="close-qr-modal-btn" class="dialog-close" aria-label="Close QR">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true">
+            <path d="M18 6 6 18" />
+            <path d="m6 6 12 12" />
+          </svg>
+        </button>
+      </div>
+      <div class="qr-stack">
+        <label class="field-stack">
+          <span data-i18n="qrOriginLabel">Titik Awal Scan</span>
+          <select id="qr-origin-select" class="select-input"></select>
+        </label>
+        <div id="qr-canvas-box" class="qr-box"></div>
+        <p id="qr-url-preview" class="qr-url"></p>
+        <button type="button" id="copy-qr-url-btn" class="cta-neon cta-cyan" data-i18n="qrCopyBtn">Salin Tautan</button>
+      </div>
+    </div>
+  </div>
+
+  <script src="./data.js"></script>
+  <script src="./app.js"></script>
+</body>
+</html>
